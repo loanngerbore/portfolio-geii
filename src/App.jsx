@@ -9,16 +9,14 @@ import Skills from "./components/Skills";
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
+    if (typeof window === "undefined") return "light";
 
     const savedTheme = window.localStorage.getItem("portfolio-theme");
     if (savedTheme === "light" || savedTheme === "dark") {
       return savedTheme;
     }
 
-    return window.matchMedia("(prefers-color-scheme: light)").matches
-      ? "light"
-      : "dark";
+    return "light";
   });
 
   useEffect(() => {

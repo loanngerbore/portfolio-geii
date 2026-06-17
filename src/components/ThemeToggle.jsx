@@ -1,7 +1,7 @@
 export default function ThemeToggle({ theme, onThemeChange }) {
   const options = [
-    { value: "dark", label: "Sombre" },
     { value: "light", label: "Clair" },
+    { value: "dark", label: "Sombre" },
   ];
 
   return (
