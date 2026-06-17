@@ -813,6 +813,7 @@ export const experiences = [
     location: "Eysines",
     logo: "/logos/experiences/burger-king.svg",
     logoAlt: "Logo Burger King",
+    website: "https://www.burgerking.fr/",
     missions: [
       "Travail en équipe dans un environnement dynamique.",
       "Gestion des périodes de forte affluence.",
@@ -825,6 +826,7 @@ export const experiences = [
     location: "Bordeaux",
     logo: "/logos/experiences/caisse-des-depots.svg",
     logoAlt: "Logo du Groupe Caisse des Dépôts",
+    website: "https://www.caissedesdepots.fr/",
     missions: [
       "Contrôle de la conformité des cotisations employeurs avec les déclarations sociales.",
       "Analyse des écarts entre les montants déclarés et versés.",
@@ -837,6 +839,7 @@ export const experiences = [
     location: "Lacanau",
     logo: "/logos/experiences/super-u.png",
     logoAlt: "Logo Super U",
+    website: "https://www.magasins-u.com/",
     missions: ["Mise en rayon et gestion des produits."],
   },
 ];

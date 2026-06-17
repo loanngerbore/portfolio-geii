@@ -55,7 +55,7 @@ export default function Contact() {
                 Envoyer un email
               </button>
               <p className="text-sm text-white/[0.45]">
-                Disponible pour stage, alternance et projets techniques.
+                Disponible pour un stage ou une alternance.
               </p>
             </div>
           </form>

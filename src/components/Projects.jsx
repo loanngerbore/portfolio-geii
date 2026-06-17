@@ -110,7 +110,7 @@ function ProjectCard({ project, onOpen }) {
             key={metric}
             className="flex items-center justify-between gap-4 border-t border-white/10 pt-3 text-sm"
           >
-            <span className="text-white/[0.48]">Point fort</span>
+            <span className="text-white/[0.48]">Points clés</span>
             <span className="text-right text-white/[0.82]">{metric}</span>
           </div>
         ))}

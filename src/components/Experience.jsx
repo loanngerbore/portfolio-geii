@@ -32,14 +32,20 @@ export default function Experience() {
                     </p>
                   </div>
 
-                  <div className="flex h-20 w-32 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#f8fafc] px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.16)]">
+                  <a
+                    href={experience.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Ouvrir le site officiel de ${experience.company}`}
+                    className="flex h-20 w-32 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#f8fafc] px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.16)] transition hover:-translate-y-0.5 hover:border-electric/40 hover:shadow-[0_16px_34px_rgba(83,215,255,0.16)] focus:outline-none focus-visible:ring-2 focus-visible:ring-electric/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                  >
                     <img
                       src={experience.logo}
                       alt={experience.logoAlt}
                       className="max-h-14 max-w-full object-contain"
                       loading="lazy"
                     />
-                  </div>
+                  </a>
                 </div>
 
                 <ul className="mt-5 space-y-2.5">

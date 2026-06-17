@@ -1,13 +1,57 @@
+import { useEffect, useState } from "react";
 import { navItems } from "../data/portfolio";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar({ theme, onThemeChange }) {
+  const [activeHref, setActiveHref] = useState("#accueil");
+
+  useEffect(() => {
+    let frameId = null;
+
+    const updateActiveSection = () => {
+      const anchorOffset = window.innerHeight * 0.36;
+      let currentHref = navItems[0]?.href ?? "#accueil";
+
+      navItems.forEach((item) => {
+        const section = document.querySelector(item.href);
+        if (!section) return;
+
+        const { top } = section.getBoundingClientRect();
+        if (top <= anchorOffset) {
+          currentHref = item.href;
+        }
+      });
+
+      setActiveHref(currentHref);
+    };
+
+    const requestUpdate = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        updateActiveSection();
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+
+    return () => {
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink/[0.72] backdrop-blur-2xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
         <a href="#accueil" className="group flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.15] bg-white/[0.06] text-sm font-semibold text-platinum shadow-glow transition group-hover:border-electric/50">
-            GE
+            LG
           </span>
           <span className="hidden text-sm font-medium tracking-wide text-white/[0.78] sm:block">
             Loann Gerbore
@@ -19,7 +63,12 @@ export default function Navbar({ theme, onThemeChange }) {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2 text-sm text-white/[0.62] transition hover:bg-white/10 hover:text-white"
+              aria-current={activeHref === item.href ? "page" : undefined}
+              className={`rounded-full border px-4 py-2 text-sm transition ${
+                activeHref === item.href
+                  ? "border-electric/35 bg-electric/10 text-electric shadow-glow"
+                  : "border-transparent text-white/[0.62] hover:bg-white/10 hover:text-white"
+              }`}
             >
               {item.label}
             </a>
@@ -41,7 +90,12 @@ export default function Navbar({ theme, onThemeChange }) {
           <a
             key={item.href}
             href={item.href}
-            className="whitespace-nowrap rounded-full px-3 py-2 text-xs text-white/[0.58] transition hover:bg-white/10 hover:text-white"
+            aria-current={activeHref === item.href ? "page" : undefined}
+            className={`whitespace-nowrap rounded-full border px-3 py-2 text-xs transition ${
+              activeHref === item.href
+                ? "border-electric/35 bg-electric/10 text-electric shadow-glow"
+                : "border-transparent text-white/[0.58] hover:bg-white/10 hover:text-white"
+            }`}
           >
             {item.label}
           </a>

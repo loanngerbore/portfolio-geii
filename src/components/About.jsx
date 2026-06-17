@@ -134,19 +134,6 @@ export default function About() {
                 techniques.
               </p>
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-2">
-              {["Électronique", "Énergie", "Systèmes embarqués"].map(
-                (interest) => (
-                  <span
-                    key={interest}
-                    className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-sm text-white/[0.62]"
-                  >
-                    {interest}
-                  </span>
-                ),
-              )}
-            </div>
           </article>
         </Reveal>
 
