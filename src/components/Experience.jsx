@@ -24,9 +24,16 @@ export default function Experience() {
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-electric/75">
                       {experience.period}
                     </p>
-                    <h3 className="mt-3 text-2xl font-semibold text-white">
-                      {experience.title}
-                    </h3>
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <h3 className="text-2xl font-semibold text-white">
+                        {experience.title}
+                      </h3>
+                      {experience.status && (
+                        <span className="rounded-full border border-electric/35 bg-electric/[0.08] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-electric/80">
+                          {experience.status}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 text-sm text-champagne">
                       {experience.company} · {experience.location}
                     </p>

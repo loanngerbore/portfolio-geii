@@ -807,14 +807,16 @@ export const projects = [
 
 export const experiences = [
   {
-    period: "Juin 2025 - Août 2025",
+    period: "Juin - Août 2025 · Depuis Juin 2026",
     title: "Équipier polyvalent",
     company: "Burger King",
     location: "Eysines",
     logo: "/logos/experiences/burger-king.svg",
     logoAlt: "Logo Burger King",
     website: "https://www.burgerking.fr/",
+    status: "En poste actuellement",
     missions: [
+      "Reprise du poste depuis juin 2026.",
       "Travail en équipe dans un environnement dynamique.",
       "Gestion des périodes de forte affluence.",
     ],
