@@ -48,15 +48,17 @@ export default function Hero() {
 
           <Reveal delay={100}>
             <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-white sm:text-7xl lg:text-8xl">
-              Loann Gerbore Portfolio BUT GEII.
+              Portfolio de<br />
+              Loann Gerbore
             </h1>
           </Reveal>
 
           <Reveal delay={200}>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-white/[0.68] sm:text-xl">
-              Étudiant en Génie Électrique et Informatique Industrielle, je
-              recherche une alternance de 3 ans en électronique, énergie et
-              systèmes industriels.
+              Étudiant en 2ᵉ année de BUT GEII, parcours Électricité et Maîtrise de
+              l’Énergie, je recherche un stage technique de 8 à 12 semaines à
+              partir d’avril 2027 dans les domaines de l’énergie et des systèmes
+              industriels.
             </p>
           </Reveal>
 

@@ -55,8 +55,9 @@ export default function Skills() {
   return (
     <section id="competences" className="section-shell">
       <SectionHeader eyebrow="Référentiel BUT GEII" title="Mes compétences">
-        En première année, je développe trois familles de compétences à travers
-        mes SAE et projets : concevoir, vérifier et manager.
+        En deuxième année de BUT GEII, parcours Électricité et Maîtrise de
+        l&apos;Énergie, je poursuis le développement des compétences Concevoir,
+        Vérifier et Manager, tout en abordant désormais Maintenir et Installer.
       </SectionHeader>
 
       <div className="mx-auto mt-14 max-w-7xl space-y-5 px-5 sm:px-8">
@@ -122,10 +123,12 @@ export default function Skills() {
       <Reveal delay={260}>
         <div className="mx-auto mt-6 max-w-7xl px-5 sm:px-8">
           <p className="rounded-lg border border-white/10 bg-white/[0.035] px-5 py-4 text-sm leading-6 text-white/50">
-            Périmètre actuel : compétences travaillées en BUT1. Les compétences
-            Maintenir et celles liées aux parcours de spécialisation seront
-            ajoutées lorsqu'elles auront été réellement abordées dans la
-            formation.
+            Périmètre actuel : les preuves présentées portent encore
+            principalement sur les compétences développées en BUT1. En BUT2,
+            mon parcours EME me permet désormais de travailler les compétences
+            Maintenir et Installer. Leurs sous-compétences seront ajoutées
+            progressivement, à mesure que de nouveaux projets permettront de les
+            illustrer concrètement.
           </p>
         </div>
       </Reveal>

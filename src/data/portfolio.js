@@ -253,7 +253,7 @@ export const competencyFamilies = [
         label:
           "Je privilégie une démarche éthique face aux enjeux économiques, réglementaires et environnementaux.",
         description:
-          "Cette compétence est encore en cours d'acquisition en BUT1. Je commence à intégrer la sécurité de l'utilisateur, la sobriété de la solution et l'usage raisonné des ressources dans mes choix.",
+          "Amorcée en BUT1, cette compétence continue de se développer en BUT2. J'intègre progressivement la sécurité de l'utilisateur, la sobriété de la solution et l'usage raisonné des ressources dans mes choix.",
         level: "En cours d'acquisition",
         evidence: {
           projectTitle: "Projet Thermomètre de bain",
@@ -816,9 +816,9 @@ export const experiences = [
     website: "https://www.burgerking.fr/",
     status: "En poste actuellement",
     missions: [
-      "Reprise du poste depuis juin 2026.",
       "Travail en équipe dans un environnement dynamique.",
       "Gestion des périodes de forte affluence.",
+      "Conciliation d'un emploi étudiant avec le BUT GEII, impliquant organisation et gestion du temps.",
     ],
   },
   {
