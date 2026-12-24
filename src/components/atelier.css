@@ -1,0 +1,193 @@
+.cover-plate {
+  position: relative;
+  align-self: stretch;
+  min-width: 0;
+  min-height: clamp(420px, 40vw, 690px);
+  container-type: inline-size;
+}
+.atelier {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  width: min(95%, 73svh);
+  min-width: 82%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  container-type: inline-size;
+  isolation: isolate;
+}
+.atelier::before {
+  content: "";
+  position: absolute;
+  inset: auto 18% -3% 1%;
+  height: 13%;
+  transform: rotate(6deg);
+  background: radial-gradient(ellipse, #15161829, transparent 67%);
+  filter: blur(13px);
+  transition: opacity .48s;
+  z-index: -1;
+}
+.drawing-art { opacity: var(--drawing-fade, 1); transition: opacity .38s; }
+.drawing-art, .drawing-metal, .drawing-lines, .drawing-guides, .drawing-leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+  overflow: visible;
+}
+.drawing-metal, .drawing-lines { transition: clip-path 850ms var(--ease); }
+.drawing-lines { clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+.drawing-metal { clip-path: inset(0 0 0 var(--cut)); }
+.atelier::before { opacity: var(--shadow); }
+.drawing-section, .drawing-link {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drawing-section {
+  position: absolute;
+  inset: 0;
+  cursor: ew-resize;
+}
+.drawing-section span {
+  position: absolute;
+  width: 1px;
+  inset: 8% auto 5% var(--cut);
+  background: var(--signal);
+  opacity: 0;
+  transition: left 850ms var(--ease), opacity .24s;
+}
+.drawing-section span::after {
+  content: "↔";
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--signal);
+  color: #141414;
+  width: 32px;
+  height: 32px;
+  font: 600 1rem/1 var(--mono);
+}
+.drawing-section:focus-visible { outline: none; }
+.drawing-section:focus-visible span, [data-split="true"] .drawing-section span { opacity: 1; }
+[data-dragging="true"] :is(.drawing-lines,.drawing-metal,.drawing-section span) { transition: none; }
+[data-theme="dark"] .drawing-lines { filter: invert(1) hue-rotate(180deg) contrast(.87); }
+.drawing-guides {
+  stroke-width: 1.5px;
+  color: var(--ink);
+  opacity: .3;
+}
+.drawing-piece {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.drawing-leader {
+  stroke: var(--muted);
+  stroke-width: 1.65;
+  transition: stroke .25s;
+}
+/* The silhouette shares the caption's link, hover state and tab stop. */
+.drawing-hit { pointer-events: fill; cursor: pointer; }
+.drawing-link[hidden] { display: none; }
+.drawing-link {
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  z-index: 1;
+  min-height: 36px;
+  color: var(--ink);
+  gap: .38em;
+  white-space: nowrap;
+  font: 550 clamp(.61rem,1.9cqw,.75rem)/1.2 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+.drawing-number {
+  color: var(--accent);
+  margin-right: .25em;
+}
+.drawing-link > svg:not(.drawing-leader) { width: 1.22em; height: 1.22em; }
+.drawing-pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.drawing-pin::before {
+  content: "";
+  width: clamp(12px, 2.45cqw, 18px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  background: radial-gradient(circle, white 19%, var(--signal) 24%);
+  box-shadow: 0 1px 5px #17181a4d;
+  transition: transform .3s var(--ease);
+}
+.drawing-link:is(:hover, :focus-visible) .drawing-pin::before { transform: scale(1.38); }
+.drawing-link:is(:hover, :focus-visible) .drawing-leader { stroke: var(--signal); }
+.drawing-link:is(:hover, :focus-visible) { color: var(--accent); }
+
+/* Pick out the linked project in metal and leave the others in pencil. */
+@media (hover: hover) and (pointer: fine) {
+  .atelier:has(.drawing-link:hover) .drawing-piece:not(:hover) {
+    --cut: 100%;
+    --drawing-fade: .46;
+  }
+  .drawing-piece:has(.drawing-link:hover) { --cut: 0%; }
+}
+.atelier:has(.drawing-link:focus-visible) .drawing-piece:not(:focus-within) {
+  --cut: 100%;
+  --drawing-fade: .46;
+}
+.drawing-piece:has(.drawing-link:focus-visible) { --cut: 0%; }
+
+.drawing-toggle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .6rem;
+  font-size: .8rem;
+  font-weight: 660;
+  color: var(--muted);
+}
+.drawing-toggle svg { color: var(--ink); transition: transform .6s var(--ease); }
+.drawing-toggle:hover { color: var(--accent); }
+.drawing-toggle:hover svg { transform: rotate(180deg); }
+@container (max-width: 490px) {
+  .drawing-link { font-size: clamp(.555rem,2.42cqw,.66rem); letter-spacing: 0; min-height: 29px; }
+  .drawing-number { display: none; }
+  .drawing-leader { stroke-width: 2.2; }
+  .drawing-toggle { font-size: .73rem; gap: .35rem; bottom: -3%; }
+}
+@container (max-width: 360px) {
+  .drawing-toggle { bottom: -7%; right: -5%; }
+}
+@container (max-width: 296px) {
+  .drawing-link > svg:not(.drawing-leader) { display: none; }
+  .drawing-link { min-height: 25px; }
+}
+@media (max-width: 760px) {
+  .cover-plate { grid-row: 5; min-height: 0; height: min(89vw, 450px); margin-block: .9rem .3rem; }
+  .atelier { width: min(88%, 414px); min-width: 0; left: 50%; }
+  .drawing-guides { opacity: .37; }
+  .drawing-toggle { right: -6%; bottom: -5%; font-size: .72rem; gap: .35rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drawing-leader path:not(.drawing-hit) { animation: rule-in .5s .34s var(--ease) backwards; }
+  @keyframes plate-in { from { opacity: 0; } }
+  @keyframes rule-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+}

@@ -1,0 +1,54 @@
+.home-projects .skills-core { display: block; }
+.skill-card { border-top: 1px solid var(--line); }
+.skill-card:last-child { border-bottom: 1px solid var(--line); }
+.skill-card .project-card-link {
+  display: grid;
+  grid-template: auto / minmax(2rem, .15fr) minmax(0, .56fr) minmax(0, 1.65fr);
+  gap: clamp(1.45rem, 5vw, 5.2rem);
+  align-items: center;
+  padding-block: clamp(1rem, 2vw, 2rem);
+}
+.skill-initial {
+  font: 500 .86rem var(--mono);
+  color: var(--accent);
+}
+.skill-initial::after { content: "."; }
+.skill-card .project-card-image { aspect-ratio: 2.45; }
+.skill-card .project-card-content {
+  align-self: center;
+  padding: 0 3.5rem 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem 1.35rem;
+}
+.skill-card .project-card-heading h3 {
+  margin: 0;
+  font: 620 clamp(2.2rem,5vw,5.25rem)/1.1 var(--display);
+  letter-spacing: -.055em;
+  transition: color .25s ease, transform .34s var(--ease);
+}
+.skill-card .project-card-category { order: 2; font-size: .64rem; }
+.skill-card .project-card-arrow { top: 50%; transform: translateY(-50%); }
+.skills-complement { margin-top: clamp(2rem, 4vw, 4rem); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .skill-card .project-card-image { transition: transform .34s var(--ease); }
+  .skill-card .project-card-link:is(:hover, :focus-visible) .project-card-image { transform: scale(1.025); }
+  .skill-card .project-card-link:is(:hover, :focus-visible) .project-card-image img { transform: none; }
+  .skill-card .project-card-link:is(:hover, :focus-visible) h3 { color: var(--accent); transform: translateX(4px); }
+  .skill-card .project-card-link:not(:hover, :focus-visible) .project-card-image img { filter: grayscale(.78); }
+}
+@media (max-width: 700px) {
+  .skill-card .project-card-link {
+    grid-template-columns: 1rem 21% minmax(0, 1fr);
+    gap: clamp(.55rem,3vw,1.3rem);
+  }
+  .skill-card .project-card-image { aspect-ratio: 1.16; }
+  .skill-card .project-card-content { padding-right: 2.4rem; }
+  .skill-card .project-card-heading h3 { font-size: clamp(1.18rem,6.6vw,2.4rem); }
+  .skill-card .project-card-category { font-size: .52rem; }
+  .skill-card .project-card-arrow { width: 31px; height: 31px; }
+  .skill-card .project-card-arrow svg { width: 19px; }
+  .skill-initial { font-size: .74rem; }
+}

@@ -1,19 +1,16 @@
-# Portfolio GEII
+# Portfolio GEII de Loann Gerbore
 
-Portfolio moderne en React, Tailwind CSS et Vite pour un étudiant en BUT GEII à Bordeaux.
+[Consulter le portfolio](https://loanngerbore.vercel.app/)
 
-## Lancement
+## Développement
 
-```bash
-npm install
-npm run dev
-```
+Utiliser Node.js 22.12 ou supérieur et lancer `npm ci`, puis `npm run dev`.
+La première exécution télécharge le CyberCV original depuis les publications GitHub et vérifie son intégrité. La vidéo reste en dehors de Git. Pour utiliser un autre hébergement, définir la variable d’environnement `VITE_CYBERCV_URL`.
 
-Le site sera disponible sur `http://localhost:5173`.
+## Vérification et déploiement
 
-## Structure
+- `node --test tests/*.test.js` vérifie les fonctionnalités du site.
+- `npm run build` produit le site statique dans `dist`.
+- `npm run preview` sert cette version localement.
 
-- `src/App.jsx` : composition des sections.
-- `src/components/` : composants UI et sections.
-- `src/data/portfolio.js` : contenus du portfolio à personnaliser.
-- `public/hero-geii.png` : visuel principal du hero.
+La branche `main` alimente le site de production sur Vercel. La fiche de WALL·E reste en préparation. Seul son aperçu est public.

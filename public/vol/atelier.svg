@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1254 1254" width="1254" height="1254" fill="#f7f7f4" stroke="#1b1b1d" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round">
+  <title>Atelier GEII — étude graphique du kart, du Mini-Sumo et du circuit imprimé</title>
+  <defs>
+    <pattern id="section" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(32)">
+      <path d="M0 0V9" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="fine" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-40)">
+      <path d="M0 0V6" stroke-width="1.4"/>
+    </pattern>
+    <g id="bolt">
+      <circle r="9"/><circle r="5" fill="url(#section)"/><path d="M-5 5 5-5"/>
+    </g>
+    <g id="tire">
+      <circle r="102" fill="url(#section)"/>
+      <circle r="98"/><circle r="94"/><circle r="89" fill="url(#fine)"/>
+      <circle r="84"/><circle r="81"/>
+      <path id="opening" d="M-10-25-37-64Q0-84 37-64L10-25Q0-19-10-25Z" fill="url(#section)"/>
+      <use xlink:href="#opening" transform="rotate(72)"/>
+      <use xlink:href="#opening" transform="rotate(144)"/>
+      <use xlink:href="#opening" transform="rotate(216)"/>
+      <use xlink:href="#opening" transform="rotate(288)"/>
+      <circle r="21"/><circle r="17"/>
+      <path d="M-11-7 0-13 11-7V7L0 13-11 7Z" fill="url(#section)"/>
+      <circle r="7"/>
+      <path d="M-111 0H110M0-111V111" stroke-width="1.2" stroke-dasharray="17 5 3 5"/>
+    </g>
+    <g id="axle">
+      <path d="M0-102A102 102 0 0 0 0 102H-35A102 102 0 0 1-35-102Z" fill="url(#fine)"/>
+      <path d="M-27-102A102 102 0 0 0-27 102M-10-102A102 102 0 0 0-10 102" fill="none"/>
+      <use xlink:href="#tire"/>
+    </g>
+    <g id="chip">
+      <path d="M-18-9H17V9H-18Z"/><path d="M-10-9H10V9H-10Z" fill="url(#fine)"/>
+    </g>
+    <g id="sensor">
+      <path d="M-48-25H44L52-20V20L44 25H-48Z" fill="url(#fine)"/>
+      <rect x="-48" y="-25" width="94" height="50" rx="3"/>
+      <rect x="-43" y="-20" width="83" height="38" rx="2" fill="url(#fine)"/>
+      <ellipse cx="-25" rx="10" ry="15"/><ellipse cx="-27" rx="5" ry="11"/>
+      <ellipse cx="22" rx="10" ry="15"/><ellipse cx="20" rx="5" ry="11"/>
+    </g>
+    <g id="motor">
+      <path d="M0-37 34-44 66-23V17L31 31 0 37Z" fill="url(#section)"/>
+      <ellipse rx="31" ry="37"/><ellipse rx="26" ry="32"/><ellipse rx="9" ry="12"/><ellipse rx="5" ry="7"/>
+    </g>
+    <g id="header">
+      <path d="M-10 11V-10H11V11Z" fill="url(#section)"/>
+      <path d="M-10-10 0-32H19L11-10Z"/><path d="M11-10 19-32V-12L11 11Z" fill="url(#fine)"/>
+      <path d="M4-19 10-42H16L11-19Z"/>
+    </g>
+    <g id="row">
+      <g id="pair">
+        <g id="via"><circle r="8"/><circle r="4" fill="url(#section)"/></g>
+        <use xlink:href="#via" x="19"/>
+      </g>
+      <use xlink:href="#pair" x="38"/><use xlink:href="#pair" x="76"/>
+      <use xlink:href="#pair" x="114"/><use xlink:href="#pair" x="152"/>
+      <use xlink:href="#pair" x="190"/><use xlink:href="#pair" x="228"/>
+    </g>
+    <g id="teeth">
+      <path d="M0 0h26v10H0zm54 0h26v10H54zm54 0h26v10h-26zm54 0h26v10h-26z" fill="url(#fine)"/>
+    </g>
+  </defs>
+
+  <!-- Kart à hélice -->
+  <g>
+    <use xlink:href="#axle" transform="translate(417 400) rotate(21) scale(.8 1.01)"/>
+    <use xlink:href="#axle" transform="translate(764 355) rotate(21) scale(.73 .96)"/>
+    <path d="M272 414 922 312 1141 366V482L976 512 951 503 516 562V591L472 600 425 569 296 494Z" fill="url(#section)"/>
+    <path d="M272 414 922 312 1141 366 989 429 958 423 473 521 482 514 410 530 251 450Z"/>
+    <path d="M478 514 957 425V501L478 570Z"/>
+    <path d="M478 508 958 420 994 424 1141 367M980 509V430L960 425M487 441 589 423 618 435M299 428 537 396M611 384 837 352" fill="none"/>
+    <use xlink:href="#teeth" transform="matrix(1 -.157 0 1 742 458)"/>
+    <use xlink:href="#teeth" transform="matrix(1 -.16 0 1 756 522)"/>
+    <use xlink:href="#teeth" transform="matrix(1 -.17 0 1 488 512)"/>
+    <use xlink:href="#bolt" transform="translate(303 437) scale(1 .56)"/>
+    <use xlink:href="#bolt" transform="translate(415 499) scale(1 .56)"/>
+    <use xlink:href="#bolt" transform="translate(593 443) scale(1 .56)"/>
+    <path d="M404 474 510 401 560 349 582 419 570 425 542 390 514 435 473 438 444 470Z" fill="url(#section)"/>
+    <path d="M512 383 539 448 555 445 527 378M555 352 584 426 598 422 569 343"/>
+    <path d="M323 450 531 300 601 323 607 334 386 489 323 457Z" fill="url(#fine)"/>
+    <path d="M323 450 531 300 601 323 384 481Z"/>
+    <g transform="skewX(-11) scale(1 .6)">
+      <use xlink:href="#bolt" x="440" y="709"/><use xlink:href="#bolt" x="495" y="750"/>
+      <use xlink:href="#bolt" x="590" y="522"/><use xlink:href="#bolt" x="642" y="549"/>
+    </g>
+    <g transform="translate(452 451) scale(.75 1)"><circle r="14"/><use xlink:href="#bolt"/></g>
+    <path d="M431 511 444 504 473 520 516 514V590L472 597 430 569Z"/>
+    <path d="M430 511 472 533 516 526M472 533V597M452 524V581M481 534V597M507 529V590" fill="none"/>
+    <path d="M224 440 250 434 439 539V599L388 611 224 501Z"/>
+    <path d="M224 440 388 550V611L224 501Z" fill="url(#section)"/>
+    <path d="M388 550 439 539V599L388 611Z" fill="url(#fine)"/>
+    <path d="M616 360 620 397 677 431 772 422 783 400 811 388 809 359 852 254 847 237 766 212 696 330 625 338Z" fill="url(#section)"/>
+    <path d="M610 360 619 338 696 331 754 218 764 211 845 235 841 249 779 385 681 402Z"/>
+    <path d="M610 360 711 353 779 385 681 402Z" fill="url(#section)"/>
+    <path d="M623 360 711 353 768 214M779 384 831 249 843 242M681 402 675 412 774 404M619 337 627 348 705 341" fill="none"/>
+    <path d="M772 229v4m54 14v4M636 346v5m74-9v5" stroke-width="6"/>
+    <path d="M814 346 903 331 1011 382 870 404 814 383Z"/>
+    <path d="M814 383 870 404 1011 382V394L870 418 814 397Z" fill="url(#fine)"/>
+    <use xlink:href="#chip" transform="translate(859 361) skewY(16)"/>
+    <path d="M908 367v25l23-2v-24Z" fill="url(#section)"/><ellipse cx="919" cy="367" rx="12" ry="5"/>
+    <use xlink:href="#bolt" transform="translate(955 385) scale(1 .5)"/>
+
+    <!-- Couronne, moteur et hélice -->
+    <path d="M959 13C1085-21 1184 36 1205 172S1154 372 1091 377L1002 393Z" fill="url(#section)"/>
+    <path d="M985 22 1070 12M1050 55 1138 47M1095 106 1182 96M1121 166 1204 149M1127 243 1209 236M1105 321 1182 306M1082 357 1140 349" fill="none" stroke-width="3.5"/>
+    <g transform="translate(994 213) rotate(-13)">
+      <ellipse rx="132" ry="202"/><ellipse rx="126" ry="195" stroke="#fa5014" stroke-width="3.5"/>
+      <ellipse rx="119" ry="186" stroke-dasharray="20 5"/>
+      <ellipse rx="115" ry="181"/>
+      <path d="M66-148C-65-110-72 106 0 181A115 181 0 0 1 66-148Z" fill="url(#section)"/>
+      <path d="M69-143C-56-99-55 100 8 178" fill="none"/>
+      <path d="M-13 27-35 132-60 157M10 28-14 145M16 28-9 152" fill="none" stroke-width="5"/>
+      <ellipse cx="60" cy="5" rx="46" ry="66" fill="url(#fine)"/>
+      <ellipse cx="50" cy="4" rx="44" ry="65"/>
+      <ellipse cx="46" cy="4" rx="40" ry="61" fill="url(#section)" stroke="#fa5014"/>
+      <ellipse cx="43" cy="4" rx="27" ry="39"/>
+      <path d="M-9-24 0-83 43-164Q75-152 87-115L13-10ZM-11 11-113 19Q-113-21-99-33-47-67 1-13ZM8 3Q64 14 95 92L58 151Q12 86 8 3Z"/>
+      <path d="M-3-15 51-156M-111 9-9-1M19 11 89 99" fill="none" stroke-width="4"/>
+      <ellipse cx="17" rx="31" ry="36" fill="url(#fine)"/>
+      <ellipse rx="26" ry="32"/><ellipse cx="-6" rx="24" ry="28"/>
+      <path d="M-32 0-12-19M-32 0-2 2M-32 0-9 19" fill="none"/>
+    </g>
+    <path d="M944 30Q832 78 864 260Q868 310 848 327Q901 368 865 431" fill="none" stroke-width="15"/>
+    <path d="M944 30Q832 78 864 260Q868 310 848 327Q901 368 865 431" fill="none" stroke="#f7f7f4" stroke-width="10"/>
+    <path d="M944 30Q832 78 864 260Q868 310 848 327Q901 368 865 431" fill="none" stroke="#fa5014" stroke-width="4"/>
+    <use xlink:href="#axle" transform="translate(1105 477) rotate(20) scale(.695 .91)"/>
+    <use xlink:href="#axle" transform="translate(696 537) rotate(22) scale(.71 .965)"/>
+  </g>
+
+  <!-- Dohyo et Mini-Sumo -->
+  <g>
+    <g transform="translate(495 1000) rotate(5.5)">
+      <path d="M-490 0V50A490 195 0 0 0 490 50V0Z" fill="url(#section)"/>
+      <path d="M-490 40A490 195 0 0 0 490 40M-490 44A490 195 0 0 0 490 44" fill="none"/>
+      <path d="M-490 15A490 195 0 0 0 490 15" fill="none" stroke="#fa5014" stroke-width="4"/>
+      <ellipse rx="490" ry="195"/><ellipse rx="451" ry="168"/>
+      <path d="M-452 0H452M0-168V168" stroke-dasharray="48 12 3 12" stroke-width="1.25"/>
+    </g>
+    <use xlink:href="#axle" transform="translate(273 853) rotate(15) scale(.93 1.465)"/>
+    <path d="M190 960 418 877 640 952 605 999 455 1055 190 978Z" fill="url(#section)"/>
+    <path d="M190 960 387 886 642 972 456 1038Z"/>
+    <path d="M189 974 456 1045 410 1122 395 1128 148 1052 147 1044Z" fill="url(#fine)"/>
+    <path d="M189 974 446 1046 401 1121 147 1044Z"/>
+    <path d="M148 1045 402 1122 410 1119" stroke="#fa5014" stroke-width="5" fill="none"/>
+    <use xlink:href="#motor" x="244" y="936"/>
+    <use xlink:href="#motor" x="426" y="980"/>
+    <path d="M292 982V898L380 909V1006Z" fill="url(#section)"/>
+    <path d="M380 1006V909L409 907V990Z" fill="url(#fine)"/>
+    <path d="M184 887 410 816 647 875 468 955 184 902Z"/>
+    <path d="M184 887 470 940 647 862 409 814Z"/>
+    <path d="M208 862 473 915 472 941 209 887Z" fill="url(#section)"/>
+    <path d="M210 858V778L450 700 692 741 488 913Z" fill="url(#fine)"/>
+    <path d="M257 765 492 679 667 706 634 740 475 818Z"/>
+    <path d="M257 765 492 674 667 706 475 797Z"/>
+    <path d="M475 797V818L667 727V706Z" fill="url(#section)"/>
+    <path d="M426 777 470 761H503L529 746M347 751 417 762 461 746 440 741M487 705 507 713 489 724M569 752 547 750 560 738 596 742" fill="none"/>
+    <path d="M437 756V726L479 716 505 722V742L474 763Z"/>
+    <path d="M437 726 475 735 505 722M475 735V763" fill="none"/>
+    <use xlink:href="#chip" transform="translate(420 716) skewY(10)"/>
+    <use xlink:href="#chip" transform="translate(525 756) rotate(-17)"/>
+    <use xlink:href="#bolt" transform="translate(500 782) scale(1 .6)"/>
+    <use xlink:href="#bolt" transform="translate(575 752) scale(1 .6)"/>
+    <path d="M481 695 482 667 511 650 604 663 667 689V736L588 725 582 706Z"/>
+    <path d="M503 679V658L599 674 590 696ZM588 725V696L650 709V745Z" fill="url(#section)"/>
+    <g transform="matrix(.69 -.34 0 1 660 741)"><use xlink:href="#sensor"/></g>
+    <g fill="none">
+      <path id="cable" d="M298 771C292 580 430 695 495 707M314 771C302 598 430 705 495 718M344 767Q351 711 388 721"/>
+      <use xlink:href="#cable" stroke-width="13"/><use xlink:href="#cable" stroke="#f7f7f4" stroke-width="9"/>
+      <path id="loop" d="M571 695C551 544 324 619 411 787M583 695C573 555 298 595 385 787M595 695C583 555 316 593 398 787"/>
+      <use xlink:href="#loop" stroke-width="13"/><use xlink:href="#loop" stroke="#f7f7f4" stroke-width="8"/>
+      <path d="M583 695C573 555 298 595 385 787" stroke="#fa5014" stroke-width="4"/>
+    </g>
+    <path d="M282 797V749L324 756V794M375 820V775L421 780V821M552 720V684L599 690V726"/>
+    <path d="M288 751V781H316V755M385 777V805H411V779M560 685V706H590V689" fill="none"/>
+    <path d="M222 764 273 772V791L306 796V780L383 792V811L415 818V800L498 813 506 820V900L486 915 211 858V779Z"/>
+    <path d="M210 858 487 915 497 818 415 805M260 767 272 772M383 797 306 785" fill="none"/>
+    <use xlink:href="#sensor" transform="translate(276 833) skewY(10)"/>
+    <use xlink:href="#sensor" transform="translate(411 858) skewY(10)"/>
+    <use xlink:href="#bolt" x="220" y="827"/><use xlink:href="#bolt" x="329" y="848"/>
+    <use xlink:href="#bolt" x="357" y="853"/><use xlink:href="#bolt" x="471" y="875"/>
+    <use xlink:href="#bolt" transform="translate(263 886) scale(1.4)"/>
+    <use xlink:href="#bolt" transform="translate(338 904) scale(1.4)"/>
+    <use xlink:href="#bolt" transform="translate(411 918) scale(1.4)"/>
+    <use xlink:href="#axle" transform="translate(625 932) rotate(11) scale(.905 1.546)"/>
+  </g>
+
+  <!-- Carte EQ32, illustration de principe -->
+  <g transform="matrix(1 .084 -.53 .925 878 560)">
+    <path d="M0 279V296H382L395 279V7L382-2Z" fill="url(#fine)"/>
+    <path d="M155 296 176 329M174 296 195 329M193 296 214 329M212 296 233 329M231 296 252 329M250 296 271 329M269 296 290 329M288 296 309 329M307 296 328 329M326 296 347 329M345 296 366 329M364 296 385 329" stroke-width="6" fill="none"/>
+    <path d="M0 5 5 0H344L377 12V280L372 286H0Z"/>
+    <use xlink:href="#row" x="85" y="8"/><use xlink:href="#row" x="132" y="273"/>
+    <path d="M20 107 70 27H210L229 45M79 143V53L95 37H172M45 215H84L115 249H158L175 265M22 182V267H67V220L88 199H152L166 212H261L314 154V90L291 60H243M53 182V159L65 148H136M285 267V239L349 170V89L325 68M96 105H122L152 75H171M83 183H118L140 145H202L234 125H282L306 101M107 173 132 149H196L218 114V69M342 250V213L365 189V140M184 268 205 246H271L311 194M233 271V190L204 148M346 270V187L315 172" fill="none"/>
+    <path d="M16 91 63 18H196M37 178 63 142H120L142 119M112 161 135 137H185L210 113V72M267 267 270 231 307 192M274 106 284 96V57" fill="none" stroke="#fa5014" stroke-width="3"/>
+    <use xlink:href="#via" x="19" y="103"/><use xlink:href="#via" x="52" y="137"/>
+    <use xlink:href="#via" x="352" y="216"/><use xlink:href="#via" x="310" y="102"/>
+    <use xlink:href="#via" x="148" y="161"/><use xlink:href="#via" x="270" y="233"/>
+    <rect x="89" y="43" width="91" height="89"/>
+    <path d="M96 51h20m-20 15h20m-20 15h20m-20 15h20m-20 15h20m-20 15h20m37-75h20m-20 15h20m-20 15h20m-20 15h20m-20 15h20m-20 15h20" stroke-width="5"/>
+    <path d="M207 177h67m-67 9h67m-67 9h67m-67 9h67" stroke-width="4"/>
+    <rect x="221" y="167" width="39" height="46" fill="url(#section)"/>
+    <use xlink:href="#chip" x="285" y="65"/><use xlink:href="#chip" x="284" y="85"/>
+    <use xlink:href="#chip" x="321" y="109"/><use xlink:href="#chip" x="68" y="124"/>
+    <use xlink:href="#chip" x="168" y="181"/><use xlink:href="#chip" x="158" y="225"/>
+    <use xlink:href="#chip" x="59" y="216"/><use xlink:href="#chip" x="201" y="234"/>
+    <use xlink:href="#chip" x="317" y="155"/><use xlink:href="#chip" x="290" y="218"/>
+    <use xlink:href="#header" x="22" y="185"/><use xlink:href="#header" x="22" y="163"/>
+    <use xlink:href="#header" x="22" y="141"/><use xlink:href="#header" x="216" y="151"/>
+    <use xlink:href="#header" x="216" y="126"/><use xlink:href="#header" x="216" y="101"/>
+    <use xlink:href="#header" x="324" y="188"/><use xlink:href="#header" x="300" y="188"/>
+    <use xlink:href="#header" x="103" y="251"/><use xlink:href="#header" x="103" y="194"/>
+    <use xlink:href="#header" x="103" y="172"/><use xlink:href="#header" x="334" y="80"/>
+    <use xlink:href="#header" x="334" y="55"/>
+    <g transform="translate(202 38) matrix(.96 -.09 .53 1.03 0 0)">
+      <path d="M-34 0A34 27 0 0 1 34 0L45 37A34 27 0 0 1-23 37Z" fill="url(#fine)"/>
+      <ellipse rx="34" ry="27"/><path d="M12-25A34 27 0 0 1-4 27Z" fill="url(#section)"/>
+    </g>
+  </g>
+</svg>

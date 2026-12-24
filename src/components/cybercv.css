@@ -1,0 +1,118 @@
+.hero-video-badge {
+  position: absolute;
+  padding: .3rem .55rem;
+  border-radius: 4px;
+  background: #ff733d;
+  color: var(--night);
+  font: 700 .67rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .075em;
+}
+
+.cybercv-poster .hero-video-badge {
+  top: 1rem;
+  left: 1rem;
+  padding: .42rem .68rem;
+  font-size: .73rem;
+}
+
+.personal-cybercv {
+  min-width: 0;
+  background: var(--night);
+  --ink: var(--oyster);
+  --accent: var(--oyster);
+  --muted: #bebfc1;
+  overflow: clip;
+  border-radius: 10px;
+}
+
+.personal-cybercv:focus {
+  outline-color: var(--accent);
+}
+
+.cybercv-launch {
+  display: block;
+  width: 100%;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.cybercv-poster {
+  position: relative;
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.cybercv-poster img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.cybercv-play {
+  position: relative;
+  display: grid;
+  width: clamp(3.2rem, 5.2vw, 4.65rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #ffffff96;
+  border-radius: 50%;
+  background: #161616c4;
+  color: var(--oyster);
+  transition: background-color 180ms ease, color 180ms ease, transform .38s var(--ease);
+}
+
+.cybercv-launch:focus-visible { outline-offset: -4px; }
+.cybercv-launch:is(:hover, :focus-visible) .cybercv-play {
+  transform: scale(1.08);
+  background: var(--signal);
+  color: var(--night);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cybercv-launch:hover img {
+    transform: scale(1.035);
+  }
+}
+
+.cybercv-caption,
+.cybercv-caption-title,
+.cybercv-expand {
+  display: flex;
+  align-items: center;
+}
+
+.cybercv-caption {
+  min-height: 3.35rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.45rem 0.8rem;
+  padding: 0.65rem clamp(0.7rem, 2vw, 1rem);
+}
+
+.cybercv-caption-title {
+  flex-wrap: wrap;
+  gap: 0.2rem 0.7rem;
+  font-size: 0.92rem;
+}
+
+.cybercv-caption-title span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.cybercv-expand {
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 600;
+}

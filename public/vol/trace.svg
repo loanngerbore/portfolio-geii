@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" fill="#f7f7f4" stroke="#1b1b1d" stroke-width="2.1" stroke-linejoin="round">
+  <title>Propulsion électrique, étude graphique</title>
+  <defs>
+    <pattern id="section" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(32)">
+      <path d="M0 0V9" stroke-width="1.3"/>
+    </pattern>
+    <g id="fin"><path d="M-5-80 -5-155 3-168 5-161 5-87Z"/><path d="M-5-155 4-161" fill="none"/></g>
+    <g id="chip">
+      <path d="M-24-132H24V-98H-24Z" fill="url(#section)"/>
+      <path d="M-30-128h6m-6 7h6m-6 7h6m-6 7h6m48 0h6m-6-7h6m-6-7h6m-6-7h6M-18-98v12l6 6h25l9 9v20M-34-91H9l6 6v32" fill="none"/>
+      <path d="M-25-76h18v14h-18Zm50-64h9v12h-9Zm-6 53h13v6H19Z" />
+      <circle cy="-142" r="4"/>
+    </g>
+    <g id="bolt"><circle r="13"/><circle r="9" fill="url(#section)"/><path d="M0-6 5-3v6L0 6-5 3v-6Z"/></g>
+    <g id="coil">
+      <path d="M-24-123 -33-194 -18-213H20L35-196 25-128Z" />
+      <path d="M-33-194H35L18-180H-19Z" fill="url(#section)" />
+      <path d="M-18-181Q-37-136-16-107L17-106Q39-145 18-181Z" />
+      <path d="M-17-109Q-31-146-16-180M-13-108Q-26-146-12-180M-9-107Q-20-146-7-180M-5-107Q-15-146-2-180M0-107Q-9-146 3-180M5-107Q-3-146 7-180M9-107Q4-146 11-180M13-107Q12-146 15-180M17-107Q20-146 18-180" fill="none" stroke="#d04914" stroke-width="2.7"/>
+      <path d="M-20-101 l-4-10h48l-4 10Q0-97-20-101Z"/>
+    </g>
+    <g id="vent">
+      <path d="M-37-190Q-43-238-45-251Q-48-265-33-268Q0-272 33-268Q48-265 45-251L37-190Q36-183 27-184H-27Q-36-182-37-190Z" fill="url(#section)"/>
+      <path d="M-37-190Q-43-238-45-251Q-48-265-33-268Q0-272 33-268Q48-265 45-251L37-190Q36-183 27-184H-27Q-36-182-37-190Z" fill="none" stroke-width="5"/>
+      <use href="#bolt" y="-150"/>
+    </g>
+    <g id="blade">
+      <path d="M-42-78C-111-201-109-319-13-404Q80-420 183-362C37-244 40-175 59-110Z"/>
+      <path d="M-37-79C-101-201-104-319 0-406M-32-82C-89-209-94-320 14-407M-22-86C-69-208-68-323 39-407M-10-88C-45-214-47-322 61-404M4-94Q-38-294 103-394M22-102Q-18-277 130-385M41-106Q6-253 156-371" stroke-width="1.15" fill="none"/>
+    </g>
+  </defs>
+  <!-- Heatsink and controller -->
+  <g transform="translate(1095 181) rotate(-23) scale(.8 1)">
+    <circle r="146"/>
+    <use href="#fin" transform="rotate(0)"/>
+      <use href="#fin" transform="rotate(11.25)"/>
+      <use href="#fin" transform="rotate(22.5)"/>
+      <use href="#fin" transform="rotate(33.75)"/>
+      <use href="#fin" transform="rotate(45)"/>
+      <use href="#fin" transform="rotate(56.25)"/>
+      <use href="#fin" transform="rotate(67.5)"/>
+      <use href="#fin" transform="rotate(78.75)"/>
+      <use href="#fin" transform="rotate(90)"/>
+      <use href="#fin" transform="rotate(101.25)"/>
+      <use href="#fin" transform="rotate(112.5)"/>
+      <use href="#fin" transform="rotate(123.75)"/>
+      <use href="#fin" transform="rotate(135)"/>
+      <use href="#fin" transform="rotate(146.25)"/>
+      <use href="#fin" transform="rotate(157.5)"/>
+      <use href="#fin" transform="rotate(168.75)"/>
+      <use href="#fin" transform="rotate(180)"/>
+      <use href="#fin" transform="rotate(191.25)"/>
+      <use href="#fin" transform="rotate(202.5)"/>
+      <use href="#fin" transform="rotate(213.75)"/>
+      <use href="#fin" transform="rotate(225)"/>
+      <use href="#fin" transform="rotate(236.25)"/>
+      <use href="#fin" transform="rotate(247.5)"/>
+      <use href="#fin" transform="rotate(258.75)"/>
+      <use href="#fin" transform="rotate(270)"/>
+      <use href="#fin" transform="rotate(281.25)"/>
+      <use href="#fin" transform="rotate(292.5)"/>
+      <use href="#fin" transform="rotate(303.75)"/>
+      <use href="#fin" transform="rotate(315)"/>
+      <use href="#fin" transform="rotate(326.25)"/>
+      <use href="#fin" transform="rotate(337.5)"/>
+      <use href="#fin" transform="rotate(348.75)"/>
+    <circle r="106"/>
+    <circle r="99" fill="none" /><circle r="62" fill="none" /><circle r="47" fill="none" /><circle r="38" fill="none" /><circle r="33" fill="none" />
+    <use href="#bolt" y="-82"/><use href="#bolt" x="82"/><use href="#bolt" x="-82"/><use href="#bolt" y="82"/>
+  </g>
+  <path d="M959 236 1071 151Q1119 152 1119 211L997 302Z"/>
+  <g transform="translate(981 274) rotate(-23) scale(.76 1.06)">
+    <circle cx="7" cy="-3" r="155"/>
+    <circle r="155"/>
+    <circle r="151" fill="none" /><circle r="135" fill="none" /><circle r="80" fill="none" /><circle r="54" fill="none" /><circle r="49" fill="none" /><circle r="39" fill="none" /><circle r="26" fill="none" />
+    <use href="#chip" transform="rotate(0)"/>
+      <use href="#chip" transform="rotate(36)"/>
+      <use href="#chip" transform="rotate(72)"/>
+      <use href="#chip" transform="rotate(108)"/>
+      <use href="#chip" transform="rotate(144)"/>
+      <use href="#chip" transform="rotate(180)"/>
+      <use href="#chip" transform="rotate(216)"/>
+      <use href="#chip" transform="rotate(252)"/>
+      <use href="#chip" transform="rotate(288)"/>
+      <use href="#chip" transform="rotate(324)"/>
+  </g>
+  <path d="M716 439 967 251Q1003 250 1001 294L749 484Z"/>
+  <path d="M727 451 980 260M737 473 994 281" fill="none" stroke-width="1.4"/>
+  <!-- Windings -->
+  <g transform="translate(840 389) rotate(-23) scale(.757 1)">
+    <circle cx="25" cy="-2" r="194" fill="url(#section)"/>
+    <circle r="195" fill="none" /><circle r="185" fill="none" /><circle r="158" fill="none" /><circle r="115" fill="none" /><circle r="98" fill="none" /><circle r="93" fill="none" />
+    <use href="#coil" transform="rotate(0)"/>
+      <use href="#coil" transform="rotate(20)"/>
+      <use href="#coil" transform="rotate(40)"/>
+      <use href="#coil" transform="rotate(60)"/>
+      <use href="#coil" transform="rotate(80)"/>
+      <use href="#coil" transform="rotate(100)"/>
+      <use href="#coil" transform="rotate(120)"/>
+      <use href="#coil" transform="rotate(140)"/>
+      <use href="#coil" transform="rotate(160)"/>
+      <use href="#coil" transform="rotate(180)"/>
+      <use href="#coil" transform="rotate(200)"/>
+      <use href="#coil" transform="rotate(220)"/>
+      <use href="#coil" transform="rotate(240)"/>
+      <use href="#coil" transform="rotate(260)"/>
+      <use href="#coil" transform="rotate(280)"/>
+      <use href="#coil" transform="rotate(300)"/>
+      <use href="#coil" transform="rotate(320)"/>
+      <use href="#coil" transform="rotate(340)"/>
+  </g>
+  <!-- Motor bell -->
+  <g transform="translate(612 547) rotate(-23) scale(.74 1)">
+    <circle cx="18" cy="-6" r="289"/>
+    <circle r="289" stroke="#ec5114" stroke-width="7"/>
+    <circle r="281" fill="none" /><circle r="277" fill="none" /><circle r="174" fill="none" /><circle r="128" fill="none" /><circle r="98" fill="none" /><circle r="42" fill="none" />
+    <use href="#vent" transform="rotate(0)"/>
+      <use href="#vent" transform="rotate(30)"/>
+      <use href="#vent" transform="rotate(60)"/>
+      <use href="#vent" transform="rotate(90)"/>
+      <use href="#vent" transform="rotate(120)"/>
+      <use href="#vent" transform="rotate(150)"/>
+      <use href="#vent" transform="rotate(180)"/>
+      <use href="#vent" transform="rotate(210)"/>
+      <use href="#vent" transform="rotate(240)"/>
+      <use href="#vent" transform="rotate(270)"/>
+      <use href="#vent" transform="rotate(300)"/>
+      <use href="#vent" transform="rotate(330)"/>
+  </g>
+  <g transform="translate(358 766) rotate(-23) scale(.713 1)">
+    <circle cx="36" cy="-5" r="451" fill="url(#section)"/>
+    <circle r="460"/>
+    <circle r="455" fill="none" /><circle r="444" fill="none" /><circle r="420" fill="none" /><circle r="408" fill="none" />
+    <circle r="411" fill="url(#section)" />
+    <use href="#blade" transform="rotate(-13)"/>
+      <use href="#blade" transform="rotate(19.727)"/>
+      <use href="#blade" transform="rotate(52.455)"/>
+      <use href="#blade" transform="rotate(85.182)"/>
+      <use href="#blade" transform="rotate(117.909)"/>
+      <use href="#blade" transform="rotate(150.636)"/>
+      <use href="#blade" transform="rotate(183.364)"/>
+      <use href="#blade" transform="rotate(216.091)"/>
+      <use href="#blade" transform="rotate(248.818)"/>
+      <use href="#blade" transform="rotate(281.545)"/>
+      <use href="#blade" transform="rotate(314.273)"/>
+    <circle r="130"/>
+    <circle r="126" fill="none" /><circle r="119" fill="none" /><circle r="108" fill="none" />
+  </g>
+  <path d="M240 678C290 588 433 676 430 792C428 881 335 921 220 844Q190 822 240 678Z"/>
+  <path d="M222 845C255 784 343 673 372 677M223 845Q321 740 406 728M223 845Q337 775 426 792M223 845Q345 830 413 849M223 845Q305 857 369 884M222 845Q258 740 320 650" stroke-width="1.3" fill="none"/>
+  <path d="M238 687C306 627 418 753 389 855" stroke-width="8" stroke="#f65118" fill="none"/>
+  <path d="M0 1012 1254 62" fill="none" stroke="#fc5216" stroke-dasharray="27 8 6 8" stroke-width="1.7"/>
+</svg>

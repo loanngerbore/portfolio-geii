@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+dist/
+.vite/
+/public/v2/cybercv/CyberCV_Loann_Gerbore.mp4
+
+/public/v2/cybercv/*.part
+.env*
+.vercel/

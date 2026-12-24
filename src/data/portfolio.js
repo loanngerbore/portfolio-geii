@@ -12,115 +12,78 @@ export const competencyFamilies = [
     id: "concevoir",
     title: "Concevoir",
     code: "C",
-    description:
-      "Partir d'un besoin, imaginer une réponse technique et la formaliser jusqu'au dossier de conception.",
+    level: 2,
+    objective: "Concevoir un système en fiabilisant les solutions proposées.",
+    description: "Pour le Mini-Sumo, j’ai comparé les capteurs et conçu la carte avec Darren, du schéma électrique au routage sous KiCad.",
     competencies: [
       {
         code: "C.1",
-        title: "Identifier les fonctions demandées",
-        label:
-          "J'identifie les fonctions demandées à la lecture du cahier des charges.",
-        description:
-          "Cette sous-compétence consiste à comprendre le besoin sans choisir immédiatement une technologie : fonctions attendues, contraintes, critères de réussite et limites du système.",
-        level: "Mobilisée dans les SAE de 1re année",
+        title: "Traduire un besoin en fonctions",
+        label: "Je distingue le fonctionnement attendu en conduite normale et la réaction prévue en cas de perte du signal.",
         evidence: {
-          projectTitle: "Projet Thermomètre de bain",
-          projectCategory: "SAE S1",
-          sectionTitle: "Analyse du besoin",
+          projectTitle: "Projet Kart à Hélice",
+          sectionTitle: "Conception de la solution",
+          action: "Voir les deux cartes du kart",
+          explanation: "Avec Adam, j’ai travaillé sur l’électronique du récepteur et le programme de l’émetteur. Le kart doit suivre les ordres du pilote, mais aussi couper la propulsion si la liaison infrarouge est interrompue. Dans ce cas, le récepteur ramène la commande de propulsion à 1 ms et le servomoteur conserve son angle.",
           image: {
-            src: "/tdb/tdb-architecture.png",
-            alt: "Architecture fonctionnelle du thermomètre de bain",
-            caption:
-              "Le besoin est traduit en quatre fonctions : acquérir, traiter, alimenter et informer.",
+            src: "/kah/essais/recepteur.jpg",
+            alt: "Carte du récepteur embarqué sur le kart à hélice",
+            caption: "Récepteur du kart · Équipe 21",
+            photo: true,
           },
-          explanation:
-            "À partir du cahier des charges, j'ai isolé les trois états à détecter, les seuils de 36 et 39 C, l'autonomie minimale de 24 h et la contrainte de coût. Cette lecture a permis de construire l'architecture fonctionnelle avant de choisir les composants.",
-          points: [
-            "Repérage des exigences mesurables",
-            "Séparation du besoin et de la solution",
-            "Organisation du système en fonctions",
-          ],
         },
+        related: { projectTitle: "Projet Kart à Hélice", anchor: "banc", action: "Simuler une perte de signal" },
       },
       {
         code: "C.2",
-        title: "Proposer une solution technique",
-        label:
-          "Je propose une solution technique pour répondre à une fonction.",
-        description:
-          "Il s'agit d'associer à chaque fonction une technologie, un composant ou un principe de fonctionnement cohérent avec les contraintes du projet.",
-        level: "Mobilisée dans les SAE et l'AOP Arduino",
+        title: "Dimensionner un circuit",
+        label: "Je passe des seuils de température aux valeurs de résistances, puis je vérifie le montage en simulation.",
         evidence: {
-          projectTitle: "Projet Kart à Hélice",
-          projectCategory: "SAE S2",
-          sectionTitle: "Conception de la solution",
+          projectTitle: "Projet Thermomètre de bain",
+          sectionTitle: "Dimensionnement",
+          action: "Faire varier la tension de la sonde",
+          explanation: "Pour fixer les seuils à 36 et 39 °C, notre équipe devait créer deux tensions de référence. Dans le pont diviseur, nous avons obtenu les 46,1 kΩ nécessaires sur une branche en associant 43 kΩ, 3 kΩ et 100 Ω en série. La simulation sous ISIS donne bien 360 et 390 mV.",
           image: {
-            src: "/kah/kah-recepteur-architecture-electronique-1.png",
-            alt: "Architecture électronique du récepteur du kart à hélice",
-            caption:
-              "Une solution technique est associée à chaque fonction du récepteur.",
+            src: "/tdb/tdb-seuils-isis.png",
+            alt: "Pont de résistances simulé sous ISIS avec deux voltmètres aux points de référence",
+            caption: "Pont de résistances · Dossier de conception, p. 22",
           },
-          explanation:
-            "Pour le kart, j'ai participé au choix des solutions techniques du récepteur : un capteur TSOP4438 pour recevoir les trames infrarouges, un ATmega328P pour les décoder et les traiter, puis un ESC, un servomoteur et des indicateurs lumineux pour commander les actions du kart.",
-          points: [
-            "Choix d'une liaison infrarouge NEC",
-            "Association capteurs, traitement et actionneurs",
-            "Prise en compte du coût et de l'intégration",
-          ],
         },
+        related: { projectTitle: "Projet Thermomètre de bain", anchor: "dossier", action: "Comparer avec les relevés en étuve" },
       },
       {
         code: "C.3",
-        title: "Affiner une solution",
-        label:
-          "J'affine une solution technique en m'appuyant sur un maquettage numérique et/ou matériel.",
-        description:
-          "La solution proposée est dimensionnée et améliorée grâce aux calculs, simulations, datasheets, schémas et essais sur le matériel.",
-        level: "Mobilisée dans les trois projets",
+        title: "Concevoir et router une carte",
+        label: "Avec Darren, j’ai dessiné le schéma électrique du Mini-Sumo sous KiCad, placé les composants et routé les pistes.",
         evidence: {
-          projectTitle: "Projet Thermomètre de bain",
-          projectCategory: "SAE S1",
-          sectionTitle: "Dimensionnement",
+          projectTitle: "Robot Mini-Sumo",
+          sectionTitle: "Carte",
+          action: "Explorer la carte et ses pistes",
+          explanation: "Dans notre équipe de cinq, j’ai aussi participé au dimensionnement de certains composants. Pour comparer les capteurs Sharp, j’ai examiné leur portée et leurs limites à courte distance. Le modèle retenu couvre les 40 cm demandés, mais en dessous de 10 cm la mesure devient ambiguë.",
           image: {
-            src: "/tdb/tdb-seuils-isis.png",
-            alt: "Simulation ISIS du pont diviseur de tension des seuils",
-            caption:
-              "Simulation ISIS du pont diviseur : les sorties mesurées valident les seuils de 390 mV et 360 mV.",
+            src: "/rms/schema.png",
+            alt: "Schéma électrique de la carte d’extension du Mini-Sumo sous KiCad",
+            caption: "Carte d’extension Arduino UNO · Équipe 32 · V2.2",
           },
-          explanation:
-            "Dans la partie CDT_SEUILS du dossier, j'ai dimensionné le pont diviseur de tension chargé de créer les deux seuils de température. À partir de Vcc = 5 V et d'un courant de pont retenu à 0,1 mA, les calculs donnent R1 = 46 100 ohms, R2 = 300 ohms et R3 = 3 600 ohms. R1 a ensuite été normalisée avec trois résistances en série, puis la simulation ISIS a permis de vérifier les deux sorties attendues : 0,39 V pour le seuil chaud et 0,36 V pour le seuil froid.",
-          points: [
-            "Choix du courant Ipont à 0,1 mA",
-            "Calcul et normalisation des résistances",
-            "Vérification ISIS des seuils 0,36 V et 0,39 V",
-          ],
         },
+        related: { projectTitle: "Robot Mini-Sumo", anchor: "contribution", action: "Voir ma contribution avec Darren" },
       },
       {
         code: "C.4",
-        title: "Rédiger le dossier de conception",
-        label: "Je rédige un dossier de conception et de fabrication.",
-        description:
-          "Le travail de conception est rendu exploitable grâce à un document structuré qui rassemble architectures, choix, calculs, schémas, nomenclature et preuves de conformité.",
-        level: "Mobilisée dans les deux SAE",
+        title: "Préparer la fabrication",
+        label: "Je relie les repères du schéma aux plans d’implantation et de perçage pour repérer les risques au montage.",
         evidence: {
           projectTitle: "Projet Kart à Hélice",
-          projectCategory: "SAE S2",
-          sectionTitle: "Apports du projet",
+          sectionTitle: "Vérification et conformité",
+          action: "Voir l’écart relevé sur le prototype",
+          explanation: "Avec Adam et Matteo, j’ai préparé le dossier de fabrication du récepteur. Sur le prototype, l’équipe a relevé un trou de fixation trop proche de la découpe, à 4,94 mm du bord. La carte se montait malgré cet écart. J’en retiens qu’il faut vérifier la position des perçages par rapport au contour avant la fabrication.",
           image: {
-            src: "/kah/kah-ddc-responsabilite.png",
-            alt: "Page de responsabilité documentaire du DDC du kart à hélice",
-            caption:
-              "Extrait du DDC du kart à hélice : responsabilité documentaire et rédaction collective du dossier.",
+            src: "/kah/cartes/implantation-recepteur.png",
+            alt: "Dessin d’implantation des composants du récepteur avec leurs repères",
+            caption: "Plan d’implantation du récepteur · Les Héliboss",
           },
-          explanation:
-            "Pour le kart à hélice, le DDC et le DDF ont été rédigés en groupe. L'objectif était de rassembler dans des documents clairs toutes les informations utiles au projet : analyse du besoin, architectures, choix techniques, schémas, dimensionnements, nomenclature, fabrication et vérifications. Ce travail permet de garder une trace complète et exploitable de la conception.",
-          points: [
-            "Rédaction collective du DDC et du DDF",
-            "Organisation des choix et preuves techniques",
-            "Documents exploitables par l'équipe projet",
-          ],
         },
+        related: { projectTitle: "Projet Kart à Hélice", anchor: "visuels", action: "Consulter les plans de fabrication" },
       },
     ],
   },
@@ -128,60 +91,153 @@ export const competencyFamilies = [
     id: "verifier",
     title: "Vérifier",
     code: "V",
-    description:
-      "Définir des essais, confronter le résultat aux exigences et corriger les écarts observés.",
+    level: 2,
+    objective: "Mettre en place un protocole de tests pour valider le fonctionnement d’un système.",
+    description: "Je définis le critère de réussite avant l’essai. Je compare ensuite les mesures à ce critère et je signale les écarts.",
     competencies: [
       {
         code: "V.1",
-        title: "Élaborer une procédure d'essais",
-        label: "J'applique, j'élabore et je rédige une procédure d'essais.",
-        description:
-          "Vérifier demande de définir ce qui doit être testé, dans quelles conditions, avec quel résultat attendu et quelle preuve conserver.",
-        level: "Mobilisée dans les SAE et l'AOP Arduino",
+        title: "Élaborer une procédure d’essais",
+        label: "Je précise ce qu’il faut mesurer, où placer les curseurs et quel écart accepter.",
         evidence: {
           projectTitle: "Projet Kart à Hélice",
-          projectCategory: "SAE S2",
           sectionTitle: "Vérification et conformité",
+          action: "Lire la mesure à l’oscilloscope",
+          explanation: "Avec Adam, j’ai rédigé le protocole de mesure de la période des trames infrarouges. À l’oscilloscope, nous avons relevé 110 ms entre les débuts de deux trames. La consigne de 108 ms à ±10 % autorisait de 97,2 à 118,8 ms. Ce critère fait partie des 22 exigences sur 24 que l’équipe a validées.",
           image: {
-            src: "/kah/kah-ddv-essai-klaxon.png",
-            alt: "Extrait du DDV du kart à hélice présentant l'essai klaxon",
-            caption:
-              "Extrait du DDV : procédure de l'essai klaxon du récepteur avec objectif, moyens et protocole.",
+            src: "/kah/essais/periode.png",
+            alt: "Curseurs de l’oscilloscope espacés de 110 ms sur deux trames successives",
+            caption: "Trames du kart · Dossier de vérification, p. 69–70",
           },
-          explanation:
-            "Dans le DDV du kart à hélice, chaque essai est relié à une exigence du cahier des charges. Pour l'essai klaxon du récepteur, la procédure précise l'objectif, le matériel utilisé, le branchement de l'oscilloscope, les réglages à appliquer et les valeurs à relever. L'essai permet ensuite de vérifier que le buzzer respecte bien la fréquence de 4 kHz et le rapport cyclique attendus.",
-          points: [
-            "Procédure d'essai rédigée dans le DDV",
-            "Mesure à l'oscilloscope du signal klaxon",
-            "Comparaison aux tolérances du cahier des charges",
-          ],
         },
+        related: { projectTitle: "Projet Kart à Hélice", anchor: "documentation", action: "Consulter le dossier de vérification" },
       },
       {
         code: "V.2",
-        title: "Corriger une non-conformité",
-        label:
-          "J'identifie et je corrige les non-conformités d'un prototype.",
-        description:
-          "Lorsqu'un résultat ne correspond pas au comportement attendu, il faut localiser la cause, modifier la solution puis vérifier que la correction fonctionne.",
-        level: "Mobilisée en simulation et sur prototype",
+        title: "Corriger un défaut en simulation",
+        label: "Je reproduis le défaut, j’en isole la cause et je rejoue le même cas après correction.",
         evidence: {
           projectTitle: "Projet Thermomètre de bain",
-          projectCategory: "SAE S1",
           sectionTitle: "Vérification et corrections",
+          action: "Revoir le défaut à 37 °C",
+          explanation: "À 37 °C, la simulation allumait le voyant rouge. Les entrées du comparateur chaud étaient inversées. Après les avoir corrigées, nous avons remplacé la logique NAND par une porte NOR. En rejouant le test à 370 mV, nous avons obtenu deux sorties à zéro et le voyant vert attendu.",
           image: {
             src: "/tdb/tdb-simulation-tiede.png",
-            alt: "Simulation de l'état tiède du thermomètre de bain",
-            caption:
-              "La simulation a révélé puis permis de corriger une erreur dans la logique de comparaison.",
+            alt: "Schéma simulé du thermomètre avec le voyant vert actif pour l’état tiède",
+            caption: "État tiède après correction · Simulation ISIS",
           },
-          explanation:
-            "Les premiers essais simulés n'affichaient pas correctement les trois états. J'ai identifié une inversion des entrées des comparateurs et une logique NAND peu adaptée, puis corrigé le montage avec une porte NOR avant de rejouer les cas froid, tiède et chaud.",
-          points: [
-            "Observation d'un comportement incorrect",
-            "Recherche de la cause dans le schéma",
-            "Correction puis nouvelle vérification",
+        },
+        related: { projectTitle: "Projet Thermomètre de bain", anchor: "dossier", action: "Comparer avec les essais en étuve" },
+      },
+      {
+        code: "V.3",
+        title: "Interpréter des mesures",
+        label: "Je vérifie si le seuil choisi sépare les deux surfaces dans les conditions de l’essai.",
+        evidence: {
+          projectTitle: "Robot Mini-Sumo",
+          sectionTitle: "Essais",
+          anchor: "contraste",
+          action: "Voir les mesures sur le banc",
+          explanation: "Sur la maquette, l’équipe a relevé les valeurs des capteurs CNY70 entre 2 et 4 mm du sol. Le seuil de 800 se situe entre le maximum sur blanc et le minimum sur noir. Ces mesures permettent de distinguer la bordure de la piste sous l’éclairage testé.",
+          table: {
+            caption: "Conversion sur 10 bits · Dossier de conception, p. 18",
+            columns: ["Surface", "Codes relevés"],
+            rows: [
+              ["Blanc", "460 à 600"],
+              ["Noir", "986 à 1 023"],
+            ],
+          },
+        },
+        related: { projectTitle: "Robot Mini-Sumo", anchor: "combat", action: "Voir les combats du tournoi" },
+      },
+    ],
+  },
+  {
+    id: "maintenir",
+    title: "Maintenir",
+    code: "M",
+    level: 1,
+    objective: "Intervenir sur un système pour effectuer une opération de maintenance.",
+    description: "En TP, nous avons localisé une panne sur un additionneur simulé, puis vérifié la correction sur les 16 combinaisons d’entrée.",
+    competencies: [
+      {
+        code: "M.1",
+        title: "Localiser une panne simulée",
+        label: "Je compare les résultats à une référence pour identifier le bloc en cause.",
+        lab: {
+          title: "Additionneur 2 bits",
+          context: "TP de maintenance · Simulation",
+          explanation: "Sur 16 additions, 12 donnaient un résultat supérieur de 2 à la valeur attendue. Cet écart correspond au poids de la retenue du premier bit. En testant le bloc qui la calcule, nous avons isolé la porte NAND015. Même avec ses deux entrées à 1, sa sortie restait à 1.",
+          table: {
+            caption: "Sortie de la porte NAND015 · TP du 14 octobre 2026",
+            columns: ["Entrées", "00", "01", "10", "11"],
+            rows: [
+              ["Attendu", "1", "1", "1", "0"],
+              ["En panne", "1", "1", "1", "1"],
+            ],
+          },
+        },
+      },
+      {
+        code: "M.2",
+        title: "Vérifier et consigner la correction",
+        label: "Je conserve les mêmes entrées avant et après l’intervention pour vérifier son effet.",
+        lab: {
+          title: "Remplacement d’une porte logique",
+          context: "Même TP · Simulation",
+          explanation: "Après avoir remplacé la porte dans le modèle, nous avons rejoué les 16 additions. Les 16 résultats correspondaient à la référence. Dans le compte rendu, nous avons consigné le scénario et le chemin du composant pour que le test soit reproductible.",
+          steps: [
+            "Copier le modèle et conserver le scénario 956.",
+            "Dans FullAdder0, ouvrir HalfAdder1 et remplacer NAND015 par NAND_OK en gardant les connexions.",
+            "Relancer les 16 additions et comparer chaque résultat à la référence enregistrée.",
           ],
+        },
+        related: { projectTitle: "Robot Mini-Sumo", anchor: "sim04", action: "Autre cas de dépannage · Mini-Sumo" },
+      },
+    ],
+  },
+  {
+    id: "installer",
+    title: "Installer",
+    code: "I",
+    context: "Spécialité EME",
+    level: 1,
+    objective: "Procéder à une installation ou à une mise en service en suivant un protocole.",
+    description: "En TP d’énergie, j’ai participé avec mon binôme à la mise en service d’un moteur asynchrone triphasé sur banc.",
+    competencies: [
+      {
+        code: "I.2.1",
+        title: "Préparer la mise en service",
+        label: "Avant le démarrage, je repère les caractéristiques du moteur sur sa plaque signalétique.",
+        lab: {
+          title: "Moteur asynchrone triphasé",
+          context: "TP d’énergie · Banc moteur",
+          explanation: "Avec mon binôme, j’ai relevé les indications de la plaque pour étudier le couplage adapté au réseau du banc. Le TP portait sur un démarrage direct à 50 Hz.",
+          steps: [
+            "Relever les indications de la plaque du moteur.",
+            "Les comparer aux caractéristiques du réseau du banc.",
+            "Identifier le couplage adapté.",
+          ],
+        },
+        related: { projectTitle: "Projet Thermomètre de bain", anchor: "visuels", action: "Autre exemple · Contrôle des pistes avant mise sous tension" },
+      },
+      {
+        code: "I.2.2",
+        title: "Contrôler le moteur en charge",
+        label: "Après le démarrage à vide, je suis l’évolution de la vitesse et du courant quand la charge augmente.",
+        lab: {
+          title: "Du fonctionnement à vide à l’essai en charge",
+          context: "Même TP · Démarrage direct",
+          explanation: "Nous avons augmenté la charge avec le frein à poudre. Entre l’essai à vide et celui à 1,5 kW, le courant est passé de 1,55 à 2,80 A. Sur le même intervalle, la vitesse a légèrement diminué, de 1 467 à 1 427 tr/min.",
+          table: {
+            caption: "Démarrage direct à 50 Hz · TP du 18 novembre 2026",
+            columns: ["Charge", "Vitesse", "Courant"],
+            rows: [
+              ["À vide", "1 467 tr/min", "1,55 A"],
+              ["600 W", "1 451 tr/min", "1,84 A"],
+              ["1 500 W", "1 427 tr/min", "2,80 A"],
+            ],
+          },
         },
       },
     ],
@@ -190,89 +246,82 @@ export const competencyFamilies = [
     id: "manager",
     title: "Manager",
     code: "G",
-    description:
-      "Documenter le travail, organiser les moyens du projet et intégrer progressivement ses enjeux responsables.",
+    context: "En complément",
+    description: "En projet, j’apprends à répartir les tâches et à suivre un budget. Mon emploi étudiant chez Burger King me demande aussi de travailler en équipe en période de forte affluence.",
     competencies: [
       {
         code: "G.1",
-        title: "Produire des documents professionnels",
-        label:
-          "Je rédige et j'archive différents documents professionnels.",
-        description:
-          "Cette sous-compétence couvre les comptes rendus, dossiers techniques, supports de présentation et publications qui rendent un travail compréhensible et réutilisable.",
-        level: "Mobilisée dans tous les projets",
+        title: "Se répartir le travail en équipe",
+        label: "Dans l’équipe de six des Héliboss, chaque groupe s’occupait de l’électronique d’une carte et du logiciel de l’autre.",
         evidence: {
           projectTitle: "Projet Kart à Hélice",
-          projectCategory: "SAE S2",
           sectionTitle: "Apports du projet",
+          action: "Voir la répartition des tâches",
+          explanation: "Adam et moi avons conçu l’électronique du récepteur et programmé l’émetteur. Avec Matteo, nous avons aussi préparé le dossier de fabrication du récepteur. Nous y avons repris les repères du schéma sur le plan d’implantation pour faciliter le montage.",
           image: {
-            src: "/kah/kah-ddv-revisions-references.png",
-            alt: "Extrait du DDV du kart à hélice avec suivi des révisions et documents de référence",
-            caption:
-              "Extrait du DDV : suivi des révisions, documents de référence et table des matières du dossier.",
+            src: "/kah/essais/recepteur.jpg",
+            alt: "Carte électronique du récepteur du kart",
+            caption: "Carte du récepteur · Les Héliboss",
+            photo: true,
           },
-          explanation:
-            "Sur le projet Kart à Hélice, les livrables techniques ont été structurés comme de vrais documents professionnels. Le DDV contient un suivi des révisions, les références vers le CDC, le DDC et les DDF, ainsi qu'une table des matières qui organise les essais et les preuves. Ce type de document permet de garder une trace claire du travail réalisé et de rendre le projet compréhensible pour l'équipe, les enseignants et le client.",
-          points: [
-            "Suivi des révisions documentaires",
-            "Référencement du CDC, DDC et DDF",
-            "Organisation claire du dossier de vérification",
-          ],
         },
+        related: { projectTitle: "Projet Kart à Hélice", anchor: "documentation", action: "Consulter le dossier de fabrication" },
       },
       {
         code: "G.2",
-        title: "Gérer les moyens du projet",
-        label:
-          "J'effectue des tâches administratives : devis, commandes et suivi d'un budget.",
-        description:
-          "À mon niveau de formation, cela consiste surtout à établir une nomenclature, comparer les composants et vérifier que la solution respecte le budget fixé.",
-        level: "Premières mises en pratique en SAE",
+        title: "Suivre un budget et un délai",
+        label: "Je compare le coût estimé au budget disponible et le temps de réalisation au délai prévu.",
         evidence: {
-          projectTitle: "Projet Thermomètre de bain",
-          projectCategory: "SAE S1",
-          sectionTitle: "Dimensionnement",
-          image: {
-            src: "/tdb/tdb-nomenclature.png",
-            alt: "Nomenclature et coût des composants du thermomètre",
-            caption:
-              "La nomenclature sert à suivre les références, quantités et coûts du prototype.",
+          projectTitle: "Projet Kart à Hélice",
+          sectionTitle: "Apports du projet",
+          action: "Voir le bilan de l’équipe",
+          explanation: "Pour le kart et sa télécommande, notre estimation laissait une marge de 64,42 € TTC. Le dossier de vérification indique 58 heures de réalisation, dans le délai prévu. Dans un autre contexte, à la Caisse des Dépôts, j’ai analysé les écarts entre cotisations déclarées et versées.",
+          table: {
+            caption: "Les Héliboss · Équipe 21",
+            columns: ["Budget TTC", "Montant"],
+            rows: [
+              ["Plafond", "160,00 €"],
+              ["Coût estimé", "95,58 €"],
+              ["Marge prévue", "64,42 €"],
+            ],
           },
-          explanation:
-            "Pour le thermomètre, j'ai participé à la nomenclature et au choix de composants compatibles avec un prototype à moins de 20 euros. Le dimensionnement de l'accumulateur a aussi recherché le meilleur compromis entre autonomie et coût.",
-          points: [
-            "Suivi des références et quantités",
-            "Respect d'un budget inférieur à 20 euros",
-            "Arbitrage coût / performance",
-          ],
         },
       },
       {
         code: "G.3",
-        title: "Adopter une démarche responsable",
-        label:
-          "Je privilégie une démarche éthique face aux enjeux économiques, réglementaires et environnementaux.",
-        description:
-          "Amorcée en BUT1, cette compétence continue de se développer en BUT2. J'intègre progressivement la sécurité de l'utilisateur, la sobriété de la solution et l'usage raisonné des ressources dans mes choix.",
-        level: "En cours d'acquisition",
+        title: "Organiser le réemploi des cartes",
+        label: "Sur WALL·E, encore en cours, nous avons préparé l’habillage à partir du matériel disponible.",
         evidence: {
-          projectTitle: "Projet Thermomètre de bain",
-          projectCategory: "SAE S1",
-          sectionTitle: "Dimensionnement",
+          projectTitle: "Robot WALL·E",
+          sectionTitle: "Habillage",
+          action: "Voir le passage du gabarit au robot",
+          explanation: "Avec Simon, j’ai trié 80 cartes électroniques de récupération en huit familles. Nous avons préparé leur disposition sur un carton à taille réelle. Quand le bras s’est décollé, ce gabarit nous a permis de reprendre le montage en conservant toutes les découpes.",
           image: {
-            src: "/tdb/tdb-architecture.png",
-            alt: "Architecture du thermomètre de bain",
-            caption:
-              "Une architecture simple répond au besoin avec peu de composants et une faible consommation.",
+            src: "/walle/chenille.jpg",
+            alt: "Circuits imprimés de récupération collés sur le flanc autour de la chenille décorative",
+            caption: "Le flanc et la chenille terminés · Atelier GEII",
+            position: "center 61%",
+            photo: true,
           },
-          explanation:
-            "Le thermomètre concerne la sécurité d'un bébé : les seuils doivent donc être lisibles et fiables. J'ai aussi travaillé sur une solution simple, peu coûteuse et consommant peu d'énergie, avec une batterie dimensionnée au besoin plutôt que surdimensionnée.",
-          points: [
-            "Prise en compte de la sécurité d'usage",
-            "Réduction du nombre de composants",
-            "Dimensionnement raisonné de l'énergie",
-          ],
         },
+      },
+      {
+        code: "G.4",
+        title: "Mener un projet en autonomie",
+        label: "En trois jours, j’ai réalisé seul le montage et la programmation en C++ d’un jeu sur écran tactile.",
+        evidence: {
+          projectTitle: "Projet Arduino",
+          sectionTitle: "Programmation",
+          action: "Voir la conversion dans le programme",
+          explanation: "Les axes du capteur et de l’écran étaient croisés. J’ai d’abord affiché les valeurs brutes dans le moniteur série, puis utilisé map() pour les convertir en pixels. J’ai rassemblé des photos des essais et des extraits de code dans mon compte rendu.",
+          image: {
+            src: "/v2/arduino/reussite.jpg",
+            alt: "Écran du prototype Arduino passé au vert au dixième point",
+            caption: "Piano Tiles · Prototype réalisé en BUT 1",
+            photo: true,
+          },
+        },
+        related: { projectTitle: "Projet Arduino", anchor: "dossier", action: "Retrouver le compte rendu et le code" },
       },
     ],
   },
@@ -284,7 +333,7 @@ export const projects = [
     category: "SAE S2",
     description:
       "Conception d'un kart miniature télécommandé par infrarouge, de l'analyse du besoin jusqu'à la vérification des choix techniques.",
-    metrics: ["Projet semestre", "Émetteur / récepteur", "Validation CDC"],
+    metrics: ["Liaison NEC", "Émetteur / récepteur", "Commande PWM"],
     detail: {
       subtitle: "Kart à Hélice télécommandé",
       summary:
@@ -327,38 +376,38 @@ export const projects = [
           code: "C.1",
           family: "Concevoir",
           label:
-            "Identifier les fonctions demandées à partir du cahier des charges.",
+            "Traduire le cahier des charges en fonctions à tester.",
         },
         {
           code: "C.2",
           family: "Concevoir",
-          label: "Proposer une solution technique pour chaque fonction.",
+          label: "Choisir les composants du récepteur.",
         },
         {
           code: "C.3",
           family: "Concevoir",
           label:
-            "Affiner la solution avec schémas, calculs, datasheets et maquettes.",
+            "Concevoir le schéma du récepteur et préparer son implantation.",
         },
         {
           code: "C.4",
           family: "Concevoir",
-          label: "Rédiger le dossier de conception et de fabrication.",
+          label: "Préparer les plans de fabrication du récepteur.",
         },
         {
           code: "V.1",
           family: "Vérifier",
-          label: "Préparer et appliquer une démarche de vérification.",
+          label: "Vérifier la période des trames infrarouges.",
         },
         {
           code: "G.1",
           family: "Manager",
-          label: "Rédiger des documents professionnels et supports de projet.",
+          label: "Partager les tâches et préparer le dossier de fabrication.",
         },
         {
           code: "G.2",
           family: "Manager",
-          label: "Suivre le budget, les coûts et l'organisation du projet.",
+          label: "Comparer le coût estimé et le délai aux objectifs du projet.",
         },
       ],
       documents: [
@@ -458,7 +507,7 @@ export const projects = [
     category: "SAE S1",
     description:
       "Conception d'un thermomètre de bain pour bébé capable d'indiquer si l'eau est trop froide, correcte ou trop chaude.",
-    metrics: ["Mesure température", "Seuils 36 / 39 C", "Budget < 20 euros"],
+    metrics: ["Capteur LM35DZ", "Seuils 36 et 39 °C", "Budget < 20 €"],
     detail: {
       subtitle: "Thermomètre de bain pour bébé",
       summary:
@@ -501,28 +550,28 @@ export const projects = [
           code: "C.1",
           family: "Concevoir",
           label:
-            "Identifier les fonctions demandées à partir du cahier des charges.",
+            "Traduire le cahier des charges en fonctions à tester.",
         },
         {
           code: "C.2",
           family: "Concevoir",
-          label: "Proposer une solution technique pour mesurer, traiter et signaler.",
+          label: "Dimensionner le pont de résistances.",
         },
         {
           code: "C.3",
           family: "Concevoir",
           label:
-            "Affiner la solution avec calculs de seuils, simulations et schémas.",
+            "Router les deux faces de la carte sous ARES.",
         },
         {
           code: "C.4",
           family: "Concevoir",
-          label: "Rédiger le dossier de conception et les preuves de conformité.",
+          label: "Préparer les plans d’implantation et de perçage.",
         },
         {
           code: "V.1",
           family: "Vérifier",
-          label: "Préparer une démarche de vérification par exigences.",
+          label: "Comparer les seuils relevés en étuve aux valeurs attendues.",
         },
         {
           code: "V.2",
@@ -532,12 +581,12 @@ export const projects = [
         {
           code: "G.1",
           family: "Manager",
-          label: "Rédiger des documents professionnels de suivi de projet.",
+          label: "Travailler à quatre sur les différentes étapes du projet.",
         },
         {
           code: "G.2",
           family: "Manager",
-          label: "Suivre le budget, les composants et les délais du projet.",
+          label: "Estimer le coût des composants.",
         },
       ],
       documents: [
@@ -562,11 +611,11 @@ export const projects = [
         {
           title: "Analyse du besoin",
           body:
-            "Le projet part d'un cahier des charges client pour un thermomètre de bain destiné aux nouveaux-nés. Le produit doit détecter une eau trop froide, correcte ou trop chaude, tout en restant autonome, simple à utiliser et peu coûteux.",
+            "Le projet part d'un cahier des charges client pour un thermomètre de bain destiné aux nouveau-nés. Le produit doit détecter une eau trop froide, correcte ou trop chaude, tout en restant autonome, simple à utiliser et peu coûteux.",
           competencies: ["C.1", "G.1"],
           items: [
-            "Eau froide si la température est inférieure à 36 C.",
-            "Eau chaude si la température est supérieure à 39 C.",
+            "Eau froide si la température est inférieure à 36 °C.",
+            "Eau chaude si la température est supérieure à 39 °C.",
             "Autonomie minimale de 24 h avec un accumulateur LiPo 2S.",
           ],
         },
@@ -582,7 +631,7 @@ export const projects = [
           competencies: ["C.2", "C.3"],
           items: [
             "Capteur LM35DZ choisi pour sa plage de mesure compatible avec le besoin.",
-            "Seuils convertis en tensions : 360 mV pour 36 C et 390 mV pour 39 C.",
+            "Seuils convertis en tensions : 360 mV pour 36 °C et 390 mV pour 39 °C.",
             "Trois LEDs indiquent directement l'état de l'eau : bleu, vert ou rouge.",
           ],
         },
@@ -613,7 +662,7 @@ export const projects = [
           },
           competencies: ["V.1", "V.2", "C.4"],
           items: [
-            "Vérification des seuils de comparaison autour de 36 C et 39 C.",
+            "Vérification des seuils de comparaison autour de 36 °C et 39 °C.",
             "Correction de la logique de traitement après observation en simulation.",
             "Matrice de conformité pour relier les exigences du CDC aux preuves du DDC.",
           ],
@@ -634,172 +683,48 @@ export const projects = [
   },
   {
     title: "Projet Arduino",
-    category: "AOP",
+    category: "Activité d’ouverture et de personnalisation · Semestre 2",
     description:
-      "Création d'un jeu type Piano Tiles sur Arduino avec écran TFT tactile, logique de score et détection des zones de pression.",
-    metrics: ["Arduino", "Écran TFT tactile", "Jeu interactif"],
+      "En trois jours, j’ai programmé un jeu tactile sur Arduino. Chaque appui sur la bonne case fait descendre les blocs et ajoute un point.",
+    metrics: ["Arduino", "Écran TFT tactile", "C++"],
     detail: {
-      subtitle: "Piano Tiles sur Arduino",
       summary:
-        "AOP Arduino choisi pour compléter la formation GEII par un projet court, pratique et centré sur la programmation embarquée. En trois jours, l'objectif était de recréer un jeu type Piano Tiles sur un écran TFT tactile piloté par Arduino.",
-      heroVisual: {
-        src: "/arduino/arduino-jeu-1.png",
-        alt: "Partie de Piano Tiles sur écran TFT tactile Arduino",
-        caption:
-          "Jeu en cours sur l'écran TFT tactile : détection de la case noire et mise à jour du score.",
-      },
+        "J’ai réalisé ce projet seul en trois jours, du montage de l’écran tactile sur la carte Arduino à la programmation du jeu en C++. Pour reconnaître un appui sur la bonne case, j’ai dû convertir les mesures du capteur en pixels.",
       facts: [
-        { label: "Cadre", value: "AOP Arduino - BUT GEII" },
+        { label: "Cadre", value: "BUT 1 GEII · Semestre 2" },
         { label: "Durée", value: "3 jours" },
-        { label: "Support", value: "Arduino + écran TFT tactile" },
-        { label: "Objectif", value: "Programmer un jeu interactif de A à Z" },
-      ],
-      overview: [
-        "Contrairement aux SAE, qui sont des projets obligatoires et importants dans la moyenne du BUT GEII, les AOP sont des modules choisis pour compléter la formation. J'ai choisi l'AOP Arduino pour travailler davantage la programmation embarquée et l'interaction avec un matériel concret.",
-        "Le projet consistait à développer un jeu inspiré de Piano Tiles : le joueur doit appuyer sur la case noire située en bas de l'écran au bon moment. Chaque appui correct augmente le score et fait défiler les blocs ; un appui au mauvais endroit provoque la défaite.",
-      ],
-      visuals: [
-        {
-          src: "/arduino/arduino-menu.png",
-          alt: "Menu de lancement du jeu Piano Tiles Arduino",
-          caption: "Menu de lancement",
-        },
-        {
-          src: "/arduino/arduino-jeu-2.png",
-          alt: "Interface de jeu Piano Tiles sur Arduino",
-          caption: "Partie en cours",
-        },
-        {
-          src: "/arduino/arduino-bien-joue.png",
-          alt: "Écran bien joué du jeu Piano Tiles Arduino",
-          caption: "Écran de progression",
-        },
-      ],
-      competencies: [
-        {
-          code: "C.2",
-          family: "Concevoir",
-          label: "Proposer une logique de jeu adaptée au support Arduino.",
-        },
-        {
-          code: "C.3",
-          family: "Concevoir",
-          label:
-            "Affiner la solution par tests sur écran tactile et ajustements du programme.",
-        },
-        {
-          code: "V.1",
-          family: "Vérifier",
-          label: "Tester le comportement du jeu selon les appuis utilisateur.",
-        },
-        {
-          code: "V.2",
-          family: "Vérifier",
-          label:
-            "Identifier et corriger les problèmes de coordonnées tactiles.",
-        },
-        {
-          code: "I.1.1",
-          family: "Intégrer",
-          label:
-            "Mettre en service un système embarqué avec écran tactile et bibliothèques.",
-        },
-        {
-          code: "G.1",
-          family: "Manager",
-          label: "Présenter le projet dans un compte rendu et une publication.",
-        },
+        { label: "Support", value: "Écran TFT · 240 × 320 px" },
+        { label: "Programmation", value: "C++ · Arduino" },
       ],
       documents: [
         {
-          title: "Compte rendu AOP Arduino",
-          type: "AOP",
-          description:
-            "Compte rendu remis pour l'AOP : description du jeu, écrans principaux et extraits de code.",
+          title: "Compte rendu du projet Arduino",
+          type: "Dossier",
+          description: "PDF · 7 pages avec captures du code",
           href: "/arduino/docs/aop-arduino-piano-tiles.pdf",
-          filename: "AOP ARDUINO - PIANO TILES.pdf",
+        },
+        {
+          title: "Programme Arduino",
+          type: "Code source",
+          description: "INO · Transcrit depuis les pages 5 à 7",
+          href: "/arduino/docs/PianoTiles.ino",
+          filename: "PianoTiles.ino",
+        },
+      ],
+      links: [
+        {
+          title: "Mon retour d’expérience",
+          type: "Publication",
+          description: "LinkedIn · Bilan des trois jours",
+          href: "https://www.linkedin.com/feed/update/urn:li:activity:7449399751571251200/",
         },
       ],
       sections: [
-        {
-          title: "Contexte de l'AOP",
-          body:
-            "L'AOP Arduino est un module complémentaire choisi dans le parcours de formation. Le format court oblige à aller rapidement à l'essentiel : comprendre le matériel, tester les bibliothèques disponibles et construire une application jouable en peu de temps.",
-          competencies: ["I.1.1", "G.1"],
-          items: [
-            "Projet réalisé sur trois jours.",
-            "Prise en main d'un écran TFT tactile et de ses bibliothèques.",
-            "Objectif personnel : renforcer la programmation embarquée avec un résultat visible et interactif.",
-          ],
-        },
-        {
-          title: "Principe du jeu",
-          body:
-            "Le jeu reprend le principe de Piano Tiles. Des cases noires défilent sur plusieurs colonnes et le joueur doit appuyer sur la bonne zone au bas de l'écran. Chaque réussite ajoute un point, tandis qu'un appui au mauvais endroit termine la partie.",
-          image: {
-            src: "/arduino/arduino-jeu-1.png",
-            alt: "Partie de Piano Tiles sur Arduino",
-            caption: "Interface de jeu avec les blocs noirs et le score en direct.",
-          },
-          competencies: ["C.2", "C.3"],
-          items: [
-            "Menu de lancement demandant de toucher l'écran pour commencer.",
-            "Score affiché en direct pendant la partie.",
-            "Écran de défaite rouge avec le score atteint lorsque le joueur se trompe.",
-          ],
-        },
-        {
-          title: "Programmation",
-          body:
-            "La difficulté principale était de faire fonctionner ensemble l'affichage, le tactile et la logique du jeu. Il fallait gérer les zones de pression, faire défiler les cases, mettre à jour le score et changer d'écran selon l'état de la partie.",
-          image: {
-            src: "/arduino/arduino-code.png",
-            alt: "Extrait de code du jeu Piano Tiles Arduino",
-            caption: "Extrait du programme Arduino utilisé pour gérer la logique du jeu.",
-          },
-          competencies: ["C.3", "I.1.1"],
-          items: [
-            "Gestion de l'écran TFT tactile et des coordonnées de pression.",
-            "Détection des appuis corrects ou incorrects selon la position de la case.",
-            "Création des états du jeu : menu, partie, défaite et transition de réussite.",
-          ],
-        },
-        {
-          title: "Vérification et difficultés",
-          body:
-            "Les tests ont surtout porté sur la précision du tactile. Il fallait vérifier que l'appui était détecté dans la bonne colonne, au bon moment, et que les transitions d'écran ne bloquaient pas la partie.",
-          image: {
-            src: "/arduino/arduino-perdu.png",
-            alt: "Écran de défaite du jeu Piano Tiles Arduino",
-            caption: "Écran de défaite affiché après un appui incorrect.",
-          },
-          competencies: ["V.1", "V.2"],
-          items: [
-            "Comprendre le mapping des coordonnées tactiles.",
-            "Vérifier que la pression correspondait bien à la zone attendue.",
-            "Corriger la logique de défilement, d'erreur et de score au fil des essais.",
-          ],
-        },
-        {
-          title: "Valorisation et apports",
-          body:
-            "Ce projet m'a permis de programmer un jeu complet de A à Z sur un support embarqué. Je l'ai aussi valorisé dans une publication LinkedIn, en expliquant les objectifs, les difficultés rencontrées et les compétences travaillées.",
-          links: [
-            {
-              title: "Voir le post LinkedIn",
-              type: "Valorisation",
-              description:
-                "Publication qui présente l'AOP Arduino, l'objectif Piano Tiles, les difficultés rencontrées et le retour d'expérience.",
-              href: "https://www.linkedin.com/feed/update/urn:li:activity:7449399751571251200/",
-            },
-          ],
-          competencies: ["G.1", "C.3", "V.2"],
-          items: [
-            "Programmation embarquée : logique de jeu, conditions, affichage et interaction.",
-            "Autonomie : comprendre rapidement une bibliothèque et l'adapter à un besoin.",
-            "Communication : expliquer clairement le projet, les choix et les difficultés.",
-          ],
-        },
+        { title: "Contexte du projet Arduino" },
+        { title: "Principe du jeu" },
+        { title: "Programmation" },
+        { title: "Vérification et difficultés" },
+        { title: "Valorisation et apports" },
       ],
     },
   },
@@ -807,22 +732,23 @@ export const projects = [
 
 export const experiences = [
   {
-    period: "Juin - Août 2025 · Depuis Juin 2026",
+    period: "Juin à août 2025",
+    currentPeriod: { dateTime: "2026-06", label: "En poste depuis juin 2026" },
+    contract: "Contrat étudiant",
     title: "Équipier polyvalent",
     company: "Burger King",
     location: "Eysines",
     logo: "/logos/experiences/burger-king.svg",
     logoAlt: "Logo Burger King",
     website: "https://www.burgerking.fr/",
-    status: "En poste actuellement",
+    summary: "Je travaille en parallèle de mon BUT GEII, en organisant mon temps entre les cours et mes horaires de travail.",
     missions: [
       "Travail en équipe dans un environnement dynamique.",
       "Gestion des périodes de forte affluence.",
-      "Conciliation d'un emploi étudiant avec le BUT GEII, impliquant organisation et gestion du temps.",
     ],
   },
   {
-    period: "1er août 2024 - 31 août 2024",
+    period: "Du 1er au 31 août 2024",
     title: "Agent occasionnel",
     company: "Caisse des Dépôts",
     location: "Bordeaux",

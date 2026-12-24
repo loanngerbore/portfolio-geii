@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/projets/:slug", "destination": "/index.html" },
+    { "source": "/competences/:slug", "destination": "/index.html" }
+  ]
+}

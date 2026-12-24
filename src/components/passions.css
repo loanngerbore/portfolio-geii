@@ -1,0 +1,290 @@
+.passions {
+  --album-gap: clamp(1.2rem, 2vw, 2rem);
+  --album-radius: 9px;
+}
+
+.passions-heading, .album-toolbar, .album-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.passions-heading {
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+  margin-bottom: clamp(1.45rem, 2.7vw, 2.75rem);
+}
+
+.album-index {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 650;
+  transition: background .2s, color .2s;
+}
+
+.album-index:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.passions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem var(--album-gap);
+}
+
+.album-pair { grid-column: span 2; }
+
+.album-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  margin-bottom: clamp(1.05rem, 1.7vw, 1.55rem);
+  isolation: isolate;
+}
+
+/* Deux tirages sur la même ligne de base que le stade et la vidéo. */
+.album-pair .album-frame {
+  aspect-ratio: auto;
+  padding-bottom: calc((100% - var(--album-gap)) * 2 / 3);
+}
+
+.album-track, .album-spread {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.album-track {
+  position: absolute;
+  inset: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--album-radius);
+}
+
+.album-track::-webkit-scrollbar { display: none; }
+
+.album-spread {
+  flex: none;
+  gap: clamp(.4rem, .7vw, .65rem);
+  scroll-snap-align: start;
+}
+
+.album-photo, .flight-poster {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--album-radius);
+  background: var(--line);
+}
+
+.album-photo {
+  min-width: 0;
+  flex: 1;
+  cursor: zoom-in;
+}
+
+.album-photo:focus-visible, .flight-poster:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
+
+.album-photo img, .flight-poster :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flight-poster img { object-position: center 38%; }
+.flight-poster video { opacity: 0; pointer-events: none; }
+.flight-poster video[data-playing] { opacity: 1; }
+
+.album-toolbar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: clamp(.6rem, 1vw, 1rem);
+  color: white;
+  pointer-events: none;
+}
+
+.album-photo::after, .flight-poster::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 35%;
+  background: linear-gradient(transparent, rgb(9 11 14 / 52%));
+}
+
+.album-counter {
+  padding: .25rem;
+  font: 550 .78rem/1.2 var(--mono);
+  letter-spacing: .04em;
+  text-shadow: 0 1px 5px #1119;
+}
+
+.album-controls {
+  display: flex;
+  gap: .32rem;
+  pointer-events: auto;
+}
+
+.album-controls button, .flight-play {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  background: rgb(20 21 24 / 25%);
+  backdrop-filter: blur(8px);
+  transition: color .2s, background-color .2s;
+}
+
+.album-controls button:first-child svg { transform: rotate(180deg); }
+.album-controls button:hover, .flight-play {
+  background: white;
+  color: var(--night);
+}
+
+.flight-poster:is(:hover, :focus-visible) .flight-play {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.passions-description { max-width: 59ch; }
+
+html:has(.album-dialog[open]) { overflow: hidden; }
+
+.album-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #101113;
+  color: var(--oyster);
+  color-scheme: dark;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 7rem;
+}
+
+.album-dialog::backdrop { background: #101113; }
+
+.album-dialog header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: clamp(1rem, 2vw, 2rem);
+  background: inherit;
+}
+
+.album-dialog h4 {
+  font: 660 clamp(1.75rem, 3vw, 3rem)/1.1 var(--display);
+  letter-spacing: -.045em;
+}
+
+.album-dialog sup {
+  top: -1.35em;
+  margin-left: .65rem;
+  font: 600 .35em/1 var(--mono);
+  letter-spacing: .01em;
+  color: var(--signal);
+}
+
+.album-dialog header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #fff4;
+  border-radius: 50%;
+}
+
+.album-dialog header button:hover { background: #ffffff19; }
+
+.album-sheet {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(2rem, 3.2vw, 3.5rem) var(--album-gap);
+  padding-bottom: max(3rem, env(safe-area-inset-bottom));
+}
+
+.album-sheet figure { grid-column: span 2; }
+.album-sheet .album-wide { grid-column: span 3; }
+
+.album-sheet .album-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 5px;
+  background: #222326;
+}
+
+.album-sheet .album-photo::after { display: none; }
+
+.album-sheet figcaption {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding-top: .95rem;
+  color: #e2e2e0;
+  font-size: .92rem;
+  font-weight: 550;
+}
+
+.album-sheet figcaption span {
+  font: .78rem var(--mono);
+  color: #9c9c9f;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .album-track { scroll-behavior: smooth; }
+  .album-photo img { transition: transform .6s var(--ease); }
+  @keyframes album-enter { from { opacity: 0; transform: translateY(6px); } }
+  .album-dialog[open] { animation: album-enter .22s ease-out; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .album-photo:hover img { transform: scale(1.045); }
+  }
+}
+
+@media (max-width: 980px) {
+  .passions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .album-sheet figure { grid-column: span 3; }
+}
+
+@media (max-width: 620px) {
+  .passions { --album-gap: .85rem; }
+  .album-index { border: 0; padding: 0; }
+  .passions-heading { row-gap: .3rem; margin-bottom: 1rem; }
+  .album-sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .album-toolbar { padding: .5rem; }
+  .album-controls { gap: .15rem; }
+  .album-counter { font-size: .71rem; }
+}
+
+@media (max-width: 520px) {
+  .passions-grid { grid-template-columns: 1fr; }
+  .album-pair { grid-column: span 1; }
+  .album:not(.album-pair) .album-frame, .flight-poster { aspect-ratio: 1 / 1; }
+  .album-toolbar { padding: .8rem; }
+}

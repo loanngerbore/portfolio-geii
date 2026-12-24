@@ -1,0 +1,188 @@
+.personal-inline-link {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: .5rem;
+  font-weight: 650;
+}
+.personal-inline-link:hover { color: var(--accent); }
+.personal-about-links { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+
+.personal-about {
+  background: color-mix(in srgb, var(--panel) 64%, var(--bg));
+  padding-block: clamp(3.35rem, 7.5vw, 7.4rem);
+  border-top: 1px solid var(--line);
+}
+
+.personal-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1fr);
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(1.8rem, 6vw, 6rem);
+}
+
+.personal-about h2 {
+  margin: 0;
+  font: 660 clamp(2.65rem, 5.15vw, 5.6rem)/1.04 var(--display);
+  letter-spacing: -.047em;
+  text-wrap: balance;
+}
+
+.personal-about-copy > p:not(.section-kicker) {
+  max-width: 49ch;
+  margin-top: 1.05rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.32vw, 1.1rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.personal-about-links {
+  margin-top: 0.7rem;
+}
+
+.personal-about-links .personal-inline-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .33rem;
+  text-decoration-color: var(--signal);
+  font-size: 0.88rem;
+}
+
+.personal-cv {
+  --profile-accent: var(--ink);
+  --profile-accent-ink: var(--bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.6rem;
+  margin-top: clamp(1.55rem, 4vw, 3.25rem);
+  padding: clamp(1.05rem, 2.6vw, 1.8rem);
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.personal-cv h3 {
+  letter-spacing: -.05em;
+  font: 660 clamp(1.95rem, 3vw, 2.8rem)/1 var(--display);
+}
+
+.personal-cv p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.personal-cv .profile-cv {
+  gap: 0.4rem 1rem;
+  margin-top: 0;
+}
+
+.education {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
+  column-gap: clamp(2.4rem, 6vw, 6rem);
+  margin-block: clamp(3.75rem, 7vw, 7rem);
+}
+
+.personal-about :is(.education, .passions) h2 {
+  font-size: clamp(2.3rem, 4.25vw, 4.5rem);
+}
+
+.education-steps {
+  --marker: 8px;
+  --offset: clamp(.81rem, 1.18vw, 1.18rem);
+  padding-left: calc(var(--marker) / 2);
+}
+
+.education-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(6.6rem, 9.5vw, 9.5rem) 1fr;
+  align-items: start;
+  padding-left: clamp(1.25rem, 2.45vw, 2.4rem);
+}
+
+.education-steps li:first-child {
+  padding-bottom: clamp(1.85rem, 3vw, 3.2rem);
+}
+
+.education-steps li:first-child::before {
+  content: "";
+  position: absolute;
+  top: var(--offset);
+  left: 0;
+  height: 100%;
+  border-left: 1px solid var(--line);
+}
+
+.education-steps li::after {
+  content: "";
+  position: absolute;
+  top: var(--offset);
+  left: .5px;
+  width: var(--marker);
+  aspect-ratio: 1;
+  background: var(--signal);
+  transform: translate(-50%, -50%);
+}
+
+.education-date {
+  color: var(--accent);
+  font: 600 .77rem/calc(2 * var(--offset)) var(--mono);
+  letter-spacing: .06em;
+}
+
+.personal-about :is(.education, .passions) h3 {
+  font: 665 clamp(1.45rem, 2.1vw, 2.1rem)/1.12 var(--display);
+  letter-spacing: -.042em;
+}
+
+.education-place {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.25rem;
+  margin-top: .55rem;
+  font-size: .92rem;
+  font-weight: 630;
+}
+
+.education-place a {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+.education-place a svg, .education-place a:hover {
+  color: var(--accent);
+}
+
+.education-detail, .passions-description {
+  margin-top: .6rem;
+  color: var(--muted);
+  font-size: clamp(.94rem, 1.16vw, 1.04rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.education-detail { max-width: 62ch; }
+
+@media (max-width: 1000px) {
+  .education {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .personal-about-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .education-steps li {
+    --offset: .56rem;
+    grid-template-columns: 1fr;
+    row-gap: .55rem;
+  }
+}

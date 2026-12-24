@@ -1,0 +1,71 @@
+import { hex } from "./commands.js";
+
+// Coordinates in millimetres from the upper left of each DDF, fig. 5.
+// Keep circuit order in sync with the signal masks in scripts/kah-copper.py.
+export const transmitter = {
+  id: "emetteur", name: "Émetteur", number: "02", width: 120, height: 80,
+  intro: "Deux gestes et un bouton suffisent. La glissière règle la poussée, le volant oriente les roues et le poussoir sous la carte déclenche le klaxon.",
+  layers: "Le volant et la poignée se dégagent. Sous les commandes, les pattes traversent la plaque pour rejoindre le cuivre au dos.",
+  photo: "Télécommande équipée de son volant noir, de la glissière en bois et des deux diodes infrarouges",
+  exploded: [
+    ["Glissière",[19.6,40,43.7],1],
+    ["ATmega328P",[60.94,36.8,31.5]],
+    ["Volant",[102.3,44,54]],
+  ],
+  circuits: [
+    { label: "Puissance", ref: "RV1 → A0", point: [19.6, 40, 11], control: "power",
+      title: "Doser la poussée",
+      text: "La position de la glissière donne une tension. Le programme ramène les 1 024 valeurs possibles à huit niveaux de poussée, sur trois bits.",
+      value: s => "Niveau " + s.power + " / 7" },
+    { label: "Direction", ref: "RV2 → A1", point: [102, 44, 21], control: "steering",
+      title: "Tourner le volant",
+      text: "Le potentiomètre rotatif code le braquage. L’émetteur utilise 31 positions sur cinq bits, avec le centre à 15.",
+      value: s => "Position " + s.steering + " / 30" },
+    { label: "Klaxon", ref: "K1 → HORN · PB1", point: [99, 7.4, -5], control: "horn",
+      title: "Ajouter un bit",
+      text: "Sous la carte, le bouton met l’entrée à l’état bas. Un appui change le bit de poids fort de l’adresse sans modifier les sept bits de l’équipe.",
+      value: s => "Adresse " + hex(s.frame.address) },
+    { label: "Codage", ref: "U3 · ATmega328P / X1", point: [61, 36.8, 8],
+      title: "Composer l’ordre",
+      text: "Le microcontrôleur lit les commandes toutes les 5 ms. Le quartz de 16 MHz lui donne sa cadence. Puissance et direction tiennent dans un seul octet.",
+      value: s => "Donnée " + hex(s.frame.data) },
+    { label: "Infrarouge", ref: "PB2 → Q4 → D2 / D3", point: [60, 2, -3],
+      title: "Émettre par la lumière",
+      text: "Le transistor BC337 pilote deux diodes TSAL6200 orientées vers l’avant. Elles transmettent la trame NEC en infrarouge à 940 nm.",
+      value: s => hex(s.frame.address) + " · " + hex(s.frame.data) },
+  ],
+};
+
+export const receiver = {
+  id: "recepteur", name: "Récepteur", number: "03", width: 100, height: 75,
+  intro: "À bord du kart, le récepteur vérifie l’adresse de chaque trame. Il répartit ensuite les consignes entre le contrôleur du moteur, le servomoteur et le buzzer.",
+  layers: "Le microcontrôleur se sépare de son support. Les connecteurs réunissent les trois fils de chaque liaison avec le capteur et les actionneurs.",
+  photo: "Carte récepteur installée dans le châssis, avec son microcontrôleur, ses connecteurs et son buzzer",
+  exploded: [
+    ["ATmega328P",[51.6,28.8,31.5]],
+    ["C5 / C6",[64,64.4,23.5]],
+    ["Buzzer",[89.7,35.75,28]],
+  ],
+  circuits: [
+    { label: "Réception", ref: "TSOP4438 → RCPTIR", point: [42.7, 14, 8], control: "link",
+      title: "Retrouver le signal",
+      text: "Le capteur infrarouge déporté restitue les impulsions au connecteur RCPTIR. Le voyant de réception s’éteint si la liaison est interrompue.",
+      value: s => s.output.received ? "Trame reçue" : "Signal absent" },
+    { label: "Décodage", ref: "MCU · ATmega328P / X1", point: [51.6, 28.8, 8],
+      title: "Reconnaître l’équipe",
+      text: "Le programme retire le bit du klaxon pour comparer l’adresse à celle de l’équipe. Le quartz de 16 MHz cadence le traitement. Une mauvaise adresse coupe la propulsion.",
+      value: s => s.output.received ? "EQ21 · " + hex(s.frame.address) : "En attente" },
+    { label: "Moteur", ref: "MOTEUR → ESC", point: [53.5, 63.1, 8], control: "power",
+      title: "Entraîner l’hélice",
+      text: "Le contrôleur de vitesse reçoit des impulsions dont la largeur traduit la puissance. En cas de perte du signal, une impulsion d’environ 1 ms commande l’arrêt.",
+      value: s => "Niveau " + s.output.power + " / 7" },
+    { label: "Direction", ref: "SERVO → Roues avant", point: [74.8, 63, 8], control: "steering",
+      title: "Braquer les roues",
+      text: "La durée de chaque impulsion fixe la position du servomoteur. En coupant la liaison, on observe que les roues gardent le dernier angle reçu.",
+      value: s => "Position " + s.output.steering + " / 30" },
+    { label: "Klaxon", ref: "MCU → BUZZER", point: [89.7, 35.8, 11], control: "horn",
+      title: "Faire sonner le buzzer",
+      text: "Le bit supérieur de l’adresse active une sortie à 4 kHz. Le transducteur transforme ce signal carré en son. Ici, l’indication reste visuelle.",
+      value: s => s.output.horn ? "Actif · 4 kHz" : "Silencieux" },
+  ],
+};
