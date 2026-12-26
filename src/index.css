@@ -703,6 +703,11 @@ section[tabindex="-1"]:focus {
   .menu-button[aria-expanded="true"] span::after { transform: translateY(-4px) rotate(-45deg); }
 }
 
+@media (hover: none) and (pointer: coarse) and (max-width: 680px),
+       (hover: none) and (pointer: coarse) and (max-height: 500px) and (max-width: 960px) {
+  .project-card-image figcaption:not(.project-status) { display: none; }
+}
+
 @media (max-width: 680px) {
   .site-utilities {
     gap: 0.36rem;
